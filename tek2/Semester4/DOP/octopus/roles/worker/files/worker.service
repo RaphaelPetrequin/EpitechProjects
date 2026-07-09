@@ -1,0 +1,13 @@
+[Unit]
+Description=worker Service
+After=network.target redis.service postgresql.service
+
+[Service]
+WorkingDirectory=/opt/worker/worker/src/main/java/worker
+ExecStart=/usr/bin/java -jar /opt/worker/worker/target/worker-jar-with-dependencies.jar
+EnvironmentFile=/etc/worker.env
+Restart=always
+User=workeruser
+
+[Install]
+WantedBy=multi-user.target

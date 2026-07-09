@@ -1,0 +1,5 @@
+*.o
+MyGKrellm
+*.so
+.vscode
+vgcore*

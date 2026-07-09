@@ -1,0 +1,19 @@
+meta {
+  name: Get growth Startups
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{BaseUrl}}/startups/growth
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

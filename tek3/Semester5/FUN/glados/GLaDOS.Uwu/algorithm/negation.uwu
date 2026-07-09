@@ -1,0 +1,15 @@
+>.< Basic negation function
+fun negation int a -> int
+~ int res = -a
+~ push res
+nofun
+
+>.< Main program to use the negation function
+fun main nothing -> int
+~ int x = 5
+~ int result = negation (x)
+~ show result
+~ push 0
+nofun
+
+~ main()

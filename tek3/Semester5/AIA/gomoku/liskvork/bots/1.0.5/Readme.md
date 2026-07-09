@@ -1,0 +1,1 @@
+Adding redudant move handling

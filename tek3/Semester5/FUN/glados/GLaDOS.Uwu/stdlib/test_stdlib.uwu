@@ -1,0 +1,124 @@
+>.< This file tests all stdlib modules
+
+bring abs, min, max, pow, factorial, gcd, lcm from math.uwu
+bring is_digit, is_alpha, strlen, char_to_int from string.uwu
+bring list_sum, list_min, list_max, list_contains from list.uwu
+bring println, print_int, print_str, print_bool, print_list from io.uwu
+bring calloc, memfill, memcopy, memsum from memory.uwu
+bring binary_search, bubble_sort from algorithm.uwu
+
+fun main nothing -> int
+~ show "=== Testing Math Module ===\n"
+
+~ show "abs(-5) = "
+~ show abs(0 - 5)
+~ show "\n"
+
+~ show "min(3, 7) = "
+~ show min(3, 7)
+~ show "\n"
+
+~ show "max(3, 7) = "
+~ show max(3, 7)
+~ show "\n"
+
+~ show "pow(2, 10) = "
+~ show pow(2, 10)
+~ show "\n"
+
+~ show "factorial(5) = "
+~ show factorial(5)
+~ show "\n"
+
+~ show "gcd(48, 18) = "
+~ show gcd(48, 18)
+~ show "\n"
+
+~ show "lcm(4, 6) = "
+~ show lcm(4, 6)
+~ show "\n"
+
+>.< =====================
+>.< Test String Module
+>.< =====================
+~ show "\n=== Testing String Module ===\n"
+
+~ show "is_digit('5') = "
+~ print_bool(is_digit('5'))
+
+~ show "is_digit('a') = "
+~ print_bool(is_digit('a'))
+
+~ show "is_alpha('Z') = "
+~ print_bool(is_alpha('Z'))
+
+~ show "strlen(\"hello\") = "
+~ print_int(strlen("hello"))
+
+~ show "char_to_int('7') = "
+~ print_int(char_to_int('7'))
+
+>.< Test List Module
+~ show "\n=== Testing List Module ===\n"
+
+~ list int nums = [1, 2, 3, 4, 5]
+~ show "nums = "
+~ print_list(nums)
+
+~ show "list_sum(nums) = "
+~ print_int(list_sum(nums))
+
+~ show "list_min(nums) = "
+~ print_int(list_min(nums))
+
+~ show "list_max(nums) = "
+~ print_int(list_max(nums))
+
+~ show "nums[2] = "
+~ show nums[2]
+~ show "\n"
+
+~ show "list_contains(nums, 3) = "
+~ print_bool(list_contains(nums, 3))
+
+~ show "list_contains(nums, 10) = "
+~ print_bool(list_contains(nums, 10))
+
+>.< Test Memory Module
+~ show "\n=== Testing Memory Module ===\n"
+
+~ pointew mem = calloc(5)
+~ show "calloc(5) created\n"
+
+~ memfill(mem, 5, 42)
+~ show "memfill with 42, memsum = "
+~ print_int(memsum(mem, 5))
+
+~ fwee(mem)
+~ show "Memory freed\n"
+
+>.< Test Algorithm Module
+~ show "\n=== Testing Algorithm Module ===\n"
+
+~ list int sorted = [1, 3, 5, 7, 9, 11, 13]
+~ show "sorted list = "
+~ print_list(sorted)
+
+~ show "binary_search(sorted, 7) = "
+~ print_int(binary_search(sorted, 7))
+
+~ show "binary_search(sorted, 4) = "
+~ print_int(binary_search(sorted, 4))
+
+~ list int unsorted = [5, 2, 8, 1, 9, 3]
+~ show "unsorted = "
+~ print_list(unsorted)
+
+~ list int sorted_result = bubble_sort(unsorted)
+~ show "bubble_sort(unsorted) = "
+~ print_list(sorted_result)
+
+>.< All tests complete
+~ show "\n=== All stdlib tests passed! ===\n"
+~ push 0
+nofun

@@ -1,0 +1,8 @@
+# Dockerfile.base for Java
+FROM maven:3.9-eclipse-temurin-21
+
+WORKDIR /app
+
+# By default, this image includes Java 21 and Maven
+# The app will later run "mvn package" inside /app
+CMD ["bash"]

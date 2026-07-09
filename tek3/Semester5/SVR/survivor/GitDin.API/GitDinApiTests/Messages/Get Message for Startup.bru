@@ -1,0 +1,19 @@
+meta {
+  name: Get Message for Startup
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{BaseUrl}}/messages/2
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

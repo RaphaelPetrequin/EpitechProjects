@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+##
+## EPITECH PROJECT, 2024
+## 109titration maths
+## File description:
+## 109titration
+##
+
+import sys, csv
+from open_read import *
+from derivative import *
+
+def usage():
+    print("USAGE")
+    print("    ./109titration file")
+    print("DESCRIPTION")
+    print("    file    a csv file containing \"vol;ph\" lines")
+    exit(0)
+
+
+def check_data(volume, ph):
+
+    for ph_value in ph:
+        if ph_value <= 0:
+            print("ERROR: ph cannot be negative")
+            sys.exit(84)
+
+    for volume_value in volume:
+        if volume_value <= 0:
+            print("ERROR: volume cannot be negative")
+            sys.exit(84)
+
+    return volume, ph
+
+
+def start_titration(filename):
+
+    volume, ph = try_open(filename)
+
+    volume, ph = check_data(volume, ph)
+
+    if (len(volume) == 2 or len(ph) == 2) or (len(volume) != len (ph)):
+        sys.exit(84)
+
+    try:
+        first_derivative, before_after_derivative = calculate_first_derivative(volume, ph)
+        second_derivative = calculate_second_derivative(first_derivative)
+        estimate_second_derivative(second_derivative, before_after_derivative)
+    except:
+        sys.exit(84)
+
+
+def parse_arguments():
+
+    if len(sys.argv) == 2 and sys.argv[1] == "-h":
+        return usage()
+
+    elif len(sys.argv) == 2:
+        start_titration(sys.argv[1])
+
+    else:
+        print("ERROR: please make './109titration -h' to see usage")
+        exit(84)
+
+
+def main():
+    return parse_arguments()
+
+#____________________________________________________________________________
+
+if __name__ == "__main__":
+    main()

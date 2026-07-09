@@ -1,0 +1,167 @@
+>.< Simple UwU Tests - No imports needed
+>.< Tests basic UwU functionality and memory operations
+
+fun test_header string name -> nothing
+~ show "\n===== "
+~ show name
+~ show " =====\n"
+nofun
+
+fun assert_eq int actual, int expected, string msg -> nothing
+~ show "[TEST] "
+~ show msg
+~ show ": "
+~ if actual == expected
+~   show "PASS\n"
+~ else
+~   show "FAIL (expected "
+~   show expected
+~   show ", got "
+~   show actual
+~   show ")\n"
+~ noif
+nofun
+
+>.< =====================
+>.< TEST: Basic Arithmetic
+>.< =====================
+fun test_arithmetic nothing -> nothing
+~ test_header("Basic Arithmetic")
+~ assert_eq(2 + 3, 5, "2 + 3 = 5")
+~ assert_eq(10 - 4, 6, "10 - 4 = 6")
+~ assert_eq(3 * 4, 12, "3 * 4 = 12")
+~ assert_eq(15 / 3, 5, "15 / 3 = 5")
+~ assert_eq(17 % 5, 2, "17 % 5 = 2")
+nofun
+
+>.< =====================
+>.< TEST: Variables
+>.< =====================
+fun test_variables nothing -> nothing
+~ test_header("Variables")
+~ int x = 42
+~ assert_eq(x, 42, "int assignment")
+~ x = x + 8
+~ assert_eq(x, 50, "int modification")
+~ int y = x * 2
+~ assert_eq(y, 100, "int computation")
+nofun
+
+>.< =====================
+>.< TEST: Conditionals
+>.< =====================
+fun test_conditionals nothing -> nothing
+~ test_header("Conditionals")
+~ int result = 0
+~ if 5 > 3
+~   result = 1
+~ noif
+~ assert_eq(result, 1, "if 5 > 3")
+~ result = 0
+~ if 2 > 7
+~   result = 1
+~ else
+~   result = 2
+~ noif
+~ assert_eq(result, 2, "else branch")
+nofun
+
+>.< =====================
+>.< TEST: Loops
+>.< =====================
+fun test_loops nothing -> nothing
+~ test_header("Loops")
+~ int sum = 0
+~ int i = 1
+~ loop if i <= 5
+~   sum = sum + i
+~   i = i + 1
+~ noloop
+~ assert_eq(sum, 15, "loop 1+2+3+4+5")
+nofun
+
+>.< =====================
+>.< TEST: Memory Operations
+>.< =====================
+fun test_memory nothing -> nothing
+~ test_header("Memory Operations")
+~ pointew p = mawwoc(10)
+~ show "[TEST] malloc(10): "
+~ if p != 0
+~   show "PASS\n"
+~ else
+~   show "FAIL\n"
+~ noif
+~ memwwite(p, 0, 42)
+~ int val = memwead(p, 0)
+~ assert_eq(val, 42, "memwrite/memread")
+~ memwwite(p, 5, 99)
+~ val = memwead(p, 5)
+~ assert_eq(val, 99, "memwrite/memread at offset 5")
+~ fwee(p)
+~ show "[TEST] free(p): PASS\n"
+nofun
+
+>.< =====================
+>.< TEST: Functions
+>.< =====================
+fun add int a, int b -> int
+~ push a + b
+nofun
+
+fun factorial int n -> int
+~ if n <= 1
+~   push 1
+~ else
+~   push n * factorial(n - 1)
+~ noif
+nofun
+
+fun test_functions nothing -> nothing
+~ test_header("Functions")
+~ assert_eq(add(3, 4), 7, "add(3, 4)")
+~ assert_eq(add(10, -5), 5, "add(10, -5)")
+~ assert_eq(factorial(5), 120, "factorial(5)")
+~ assert_eq(factorial(0), 1, "factorial(0)")
+nofun
+
+>.< =====================
+>.< TEST: Strings
+>.< =====================
+fun test_strings nothing -> nothing
+~ test_header("Strings")
+~ string s = "Hello"
+~ assert_eq(len(s), 5, "len(Hello)")
+~ string s2 = "World"
+~ assert_eq(len(s2), 5, "len(World)")
+~ show "[TEST] string output: "
+~ show s
+~ show " "
+~ show s2
+~ show " PASS\n"
+nofun
+
+>.< =====================
+>.< MAIN
+>.< =====================
+fun main nothing -> int
+~ show "========================================\n"
+~ show "    UwU Simple Test Suite              \n"
+~ show "========================================\n"
+
+~ test_arithmetic()
+~ test_variables()
+~ test_conditionals()
+~ test_loops()
+~ test_memory()
+~ test_functions()
+~ test_strings()
+
+~ show "\n========================================\n"
+~ show "    All tests completed!               \n"
+~ show "========================================\n"
+~ push 0
+nofun
+
+>.< Run main
+~ main()

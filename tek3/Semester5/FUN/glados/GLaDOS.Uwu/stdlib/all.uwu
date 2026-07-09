@@ -1,0 +1,19 @@
+>.< UwU Standard Library - All Modules
+
+>.< To use the entire stdlib, simply:
+>.< bring * from stdlib/all.uwu
+
+>.< Or import specific modules:
+>.< bring * from stdlib/math.uwu
+>.< bring * from stdlib/string.uwu
+>.< bring * from stdlib/list.uwu
+>.< bring * from stdlib/io.uwu
+>.< bring * from stdlib/memory.uwu
+>.< bring * from stdlib/algorithm.uwu
+
+bring * from stdlib/math.uwu
+bring * from stdlib/string.uwu
+bring * from stdlib/list.uwu
+bring * from stdlib/io.uwu
+bring * from stdlib/memory.uwu
+bring * from stdlib/algorithm.uwu

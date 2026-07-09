@@ -1,0 +1,63 @@
+fun is_separator char c -> bool
+~ push c == ' ' || c == '\t' || c == '\n'
+nofun
+
+fun my_strlen string str -> int
+~ push len(str)
+nofun
+
+fun my_count_words string str -> int
+~ int count = 0
+~ int in_word = 0
+~ int i = 0
+~ int length = len(str)
+~ loop if i < length
+~   char c = str[i]
+~   if is_separator(c)
+~     in_word = 0
+~   elif in_word == 0
+~     in_word = 1
+~     count += 1
+~   noif
+~   i += 1
+~ noloop
+~ push count
+nofun
+
+fun my_str_to_word_array string str -> list string
+~ list string result = []
+~ string current_word = ""
+~ int i = 0
+~ int length = len(str)
+~ loop if i < length
+~   char c = str[i]
+~   if is_separator(c)
+~     if len(current_word) > 0
+~       result = result + [current_word]
+~       current_word = ""
+~     noif
+~   else
+~     current_word = current_word + c
+~   noif
+~   i += 1
+~ noloop
+~ if len(current_word) > 0
+~   result = result + [current_word]
+~ noif
+~ push result
+nofun
+
+fun my_show_word_array list string words -> nothing
+~ int i = 0
+~ int length = len(words)
+~ loop if i < length
+~   show words[i]
+~   show '\n'
+~   i += 1
+~ noloop
+nofun
+
+>.< Main program - test the function
+~ string test = "The Answer to the Great Question... Of Life, the Universe and Everything... Is... Six-Seven."
+~ list string words = my_str_to_word_array(test)
+~ my_show_word_array(words)

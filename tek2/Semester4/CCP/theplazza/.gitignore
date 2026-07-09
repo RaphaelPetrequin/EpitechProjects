@@ -1,0 +1,19 @@
+# Build files
+build/
+*.o
+
+# VS Code
+.vscode/
+*__pycache__/
+*.pyc
+
+# Debug files
+vgcore.*
+log.bin
+*.log
+
+#Executable
+plazza
+
+#User purpose log
+log

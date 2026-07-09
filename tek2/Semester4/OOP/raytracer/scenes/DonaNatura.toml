@@ -1,0 +1,19 @@
+[[camera]]
+size = [2560, 1440]
+fov = 90
+position = [0, 0, 0]
+target = [0, 0, -1]
+ambient = Sky
+
+
+[[Obj]]
+material = Metal
+filename = scenes/obj/DonaNatura.obj
+texture = scenes/obj/Textures/DonaNatura.jpg
+position = [0.0, -3, -3.0]
+color = [125, 125, 0]
+scale = 3
+blurr = 0.8
+shy = 0
+
+[[end]]

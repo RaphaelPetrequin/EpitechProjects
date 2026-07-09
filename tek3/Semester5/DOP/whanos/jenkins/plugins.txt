@@ -1,0 +1,13 @@
+cloudbees-folder
+configuration-as-code
+credentials
+job-dsl
+script-security
+ws-cleanup
+git
+matrix-auth
+github
+instance-identity
+structs
+role-strategy
+parameterized-trigger

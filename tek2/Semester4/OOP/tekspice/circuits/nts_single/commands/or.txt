@@ -1,0 +1,4 @@
+in_1=0
+in_2=1
+simulate
+display

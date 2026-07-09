@@ -1,0 +1,14 @@
+# Dockerfile.base for C
+FROM debian:bookworm
+
+# Install build tools
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    make \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create work directory
+WORKDIR /app
+
+# Default command (nothing to run yet)
+CMD ["bash"]

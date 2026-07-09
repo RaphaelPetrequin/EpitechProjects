@@ -1,0 +1,57 @@
+trigger:
+  branches:
+    include:
+      - dev
+
+jobs:
+- job: CheckProjectCompilationAndTests
+  displayName: 'Check Project Compilation (Windows)'
+  pool:
+    vmImage: 'windows-latest'
+
+  steps:
+  - checkout: self
+    displayName: 'Checkout code'
+
+  - powershell: |
+      # Mark repository as safe for Git
+      git config --global --add safe.directory "$(System.DefaultWorkingDirectory)"
+    displayName: 'Mark repository as safe'
+
+  - powershell: |
+      ./scripts/install.ps1 $(Build.SourcesDirectory)
+    displayName: 'Install vcpkg and chocolatey dependencies'
+
+  - powershell: |
+      ./scripts/build.ps1 $(Build.SourcesDirectory)
+    timeoutInMinutes: 15
+    displayName: 'Build project with CMake'
+
+  - powershell: |
+      if ((Test-Path "r-type_server.exe") -and 
+          (Test-Path "r-type_client.exe") -and 
+          (Test-Path "r-type_game.dll") -and 
+          (Test-Path "r-type_game_server.dll")) {
+          Write-Host "Executables exist in build output"
+      } else {
+          Write-Error "Build failed: some executables are missing"
+          exit 1
+      }
+    displayName: 'Check Build Output'
+    timeoutInMinutes: 5
+
+  - powershell: |
+      # Send Notification to ntfy
+      $url = "https://ntfy.sh/r-type"
+      $message = "Windows build completed successfully"
+      Invoke-RestMethod -Uri $url -Method Post -Body $message
+    displayName: 'Send build notification'
+    condition: succeeded()
+
+  - powershell: |
+      # Send Notification to ntfy on failure
+      $url = "https://ntfy.sh/r-type"
+      $message = "Windows build failed"
+      Invoke-RestMethod -Uri $url -Method Post -Body $message
+    displayName: 'Send failure notification'
+    condition: failed()

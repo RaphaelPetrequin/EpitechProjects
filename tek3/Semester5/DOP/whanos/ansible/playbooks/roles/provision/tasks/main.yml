@@ -1,0 +1,45 @@
+---
+- name: Update APT and install prerequisites
+  apt:
+    update_cache: yes
+    name:
+      - curl
+      - git
+      - python3
+      - python3-pip
+      - software-properties-common
+    state: present
+
+- name: Install Docker using convenience script
+  shell: curl -fsSL https://get.docker.com | sh
+  args:
+    executable: /bin/bash
+  changed_when: false
+
+- name: Ensure Docker service is running
+  service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Add users to Docker group
+  user:
+    name: "{{ item }}"
+    groups: docker
+    append: true
+  loop: "{{ docker_users }}"
+
+- name: Add ansible_user to Docker group
+  user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: true
+
+- name: Verify Docker Compose plugin is available
+  command: docker compose version
+  register: compose_version
+  changed_when: false
+
+- name: Show Docker Compose version
+  debug:
+    msg: "{{ compose_version.stdout }}"

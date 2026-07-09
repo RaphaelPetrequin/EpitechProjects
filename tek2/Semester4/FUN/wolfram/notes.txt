@@ -1,0 +1,27 @@
+module List where
+
+data Cell = Dead
+        |   Live
+
+data List = Line  [Cell] Cell [Cell]
+
+type Three = (Cell -> Cell -> Cell -> Cell)
+
+start = Line (repeat Dead) Live (repeat Dead)
+
+rule30 :: Cell -> Cell -> Cell
+rule30 Dead Live Dead = Live
+
+display Int -> List -> String
+display n (Line x y z) = show (reverse $ take n x) ++ show y ++ show (take n z)
+
+applyRight :: Three -> Cell -> [Cell] -> [Cell]
+applyRight r x [] = []
+applyRight r x (y:z:suite) = (r x y z) : applyRight r y (z:suite)
+
+applyLeft :: Three -> Cell -> [Cell] -> [Cell]
+applyLeft r x [] = []
+applyLeft r x (y:z:suite) = (r z y x) : applyLeft r y (z:suite) // (r x y z) to change
+
+apply :: Three -> List -> List
+apply r (line s@(x:xs) y (z:zs)) = Line (applyLeft r y (x:xs)) (r (x) (y) (z)) (applyRight r y (z:zs))

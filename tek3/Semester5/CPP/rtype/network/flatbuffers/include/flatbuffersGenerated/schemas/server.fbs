@@ -1,0 +1,39 @@
+include "shared.fbs";
+
+namespace Server_fbs;
+
+// Server responses
+table CAN_CONNECT {
+  state: ubyte; // 1 = OK, 0 = KO
+  stage: int;
+}       
+table CANNOT_CONNECT { state: ubyte; }
+
+// Generic payload for server messages
+union SERVER_PAYLOAD
+{
+  Server_fbs.CAN_CONNECT,
+  Server_fbs.CANNOT_CONNECT,
+  Shared_fbs.CALLBACK,
+  Shared_fbs.ENEMY_STATE,
+  Shared_fbs.TRI_POINT_ENEMY,
+  Shared_fbs.PLAYER_ALL_STATE,
+  Shared_fbs.PLAYER_POSITIONS,
+  Shared_fbs.UP,
+  Shared_fbs.DOWN,
+  Shared_fbs.LEFT,
+  Shared_fbs.RIGHT,
+  Shared_fbs.SHOOT,
+  Shared_fbs.SCENE,
+  Shared_fbs.GAME_SCORE,
+  Shared_fbs.POWER_UP,
+}
+
+// Outer message table with optional client id
+table Message
+{
+  id: uint;
+  payload: SERVER_PAYLOAD;
+}
+
+root_type Message;

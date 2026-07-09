@@ -1,0 +1,1 @@
+./glados bsq.uwu "$(cat path/to/map)"

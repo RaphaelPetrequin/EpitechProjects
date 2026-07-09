@@ -1,0 +1,18 @@
+{
+    "startup": {
+    "name": "Startup One",
+    "image": "https://example.com/Startup1.jpg",
+    "description": "A groundbreaking startup focused on innovative game development.",
+    "project_done": 4,
+    "founders": [
+            {
+            "name": "Founder One",
+            "image": "https://example.com/Founder1.jpg"
+            },
+            {
+            "name": "Founder Two",
+            "image": "https://example.com/Founder2.jpg"
+            }
+        ]
+    }
+}

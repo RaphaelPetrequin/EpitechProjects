@@ -1,0 +1,193 @@
+>.<
+>.< BSQ - Biggest Square Problem Solver
+>.<
+>.<
+>.< Usage: ./glados examples/bsq.uwu "$(cat path/to/map)"
+>.<
+>.< The map format is:
+>.< - First line: number of rows
+>.< - Following lines: the grid with '.' for empty cells and 'o' for obstacles
+>.<
+>.< Example maps are in the examples/maps/ directory.
+>.<
+
+>.< Returns the minimum of three integers
+fun min3 int a, int b, int c -> int
+~ int result = a
+~ if b < result
+~   result = b
+~ noif
+~ if c < result
+~   result = c
+~ noif
+~ push result
+nofun
+
+>.< Parses the number of rows from the first line of the map
+fun parse_num_rows string first_line -> int
+~ int result = 0
+~ int i = 0
+~ int length = len(first_line)
+~ loop if i < length
+~   char c = first_line[i]
+~   if c >= '0' && c <= '9'
+~     int digit = c - '0'
+~     result = result * 10 + digit
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Gets a specific line from the input string by line index
+fun get_line string input, int line_idx -> string
+~ string result = ""
+~ int current_line = 0
+~ int i = 0
+~ int length = len(input)
+~ loop if i < length
+~   char c = input[i]
+~   if c == '\n'
+~     if current_line == line_idx
+~       push result
+~     noif
+~     current_line += 1
+~     result = ""
+~   else
+~     result = result + c
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Checks if a character is an obstacle
+fun is_obstacle char c -> bool
+~ push c == 'o'
+nofun
+
+>.< Solves the BSQ problem using dynamic programming
+>.< Returns: encoded result as best_row * 1000000 + best_col * 1000 + best_size
+fun solve_bsq string input, int rows, int cols -> int
+~ int table_size = rows * cols
+~ pointew dp = mawwoc(table_size)
+~ int best_size = 0
+~ int best_row = 0
+~ int best_col = 0
+~ int row = 0
+~ loop if row < rows
+~   string line = get_line(input, row + 1)
+~   int col = 0
+~   loop if col < cols
+~     char c = line[col]
+~     int idx = row * cols + col
+~     if is_obstacle(c)
+~       memwwite(dp, idx, 0)
+~     else
+~       if row == 0 || col == 0
+~         memwwite(dp, idx, 1)
+~         if best_size == 0
+~           best_size = 1
+~           best_row = row
+~           best_col = col
+~         noif
+~       else
+~         int idx_left = row * cols + col - 1
+~         int idx_top = (row - 1) * cols + col
+~         int idx_diag = (row - 1) * cols + col - 1
+~         int left = memwead(dp, idx_left)
+~         int top = memwead(dp, idx_top)
+~         int top_left = memwead(dp, idx_diag)
+~         int min_val = min3(left, top, top_left)
+~         int curr_size = min_val + 1
+~         memwwite(dp, idx, curr_size)
+~         if curr_size > best_size
+~           best_size = curr_size
+~           best_row = row - curr_size + 1
+~           best_col = col - curr_size + 1
+~         noif
+~       noif
+~     noif
+~     col += 1
+~   noloop
+~   row += 1
+~ noloop
+~ fwee(dp)
+~ int result = best_row * 1000000 + best_col * 1000 + best_size
+~ push result
+nofun
+
+>.< Prints the solution with the biggest square marked with 'x'
+fun print_solution string input, int rows, int cols, int solution -> nothing
+~ int best_row = solution / 1000000
+~ int remaining = solution % 1000000
+~ int best_col = remaining / 1000
+~ int best_size = remaining % 1000
+~ int row = 0
+~ loop if row < rows
+~   string line = get_line(input, row + 1)
+~   int col = 0
+~   loop if col < cols
+~     char c = line[col]
+~     int in_square = 0
+~     if row >= best_row && row < best_row + best_size
+~       if col >= best_col && col < best_col + best_size
+~         in_square = 1
+~       noif
+~     noif
+~     if in_square == 1 && c == '.'
+~       show 'x'
+~     else
+~       show c
+~     noif
+~     col += 1
+~   noloop
+~   show '\n'
+~   row += 1
+~ noloop
+nofun
+
+>.< Prints usage instructions
+fun print_usage nothing -> nothing
+~ show "Usage: ./glados examples/bsq.uwu \"$(cat <map_file>)\"\n"
+~ show "\n"
+~ show "Example:\n"
+~ show "  ./glados examples/bsq.uwu \"$(cat examples/maps/97_21_empty)\"\n"
+~ show "\n"
+~ show "Available maps in examples/maps/:\n"
+~ show "  97_21_empty, 97_21_filled, 97_21_with_obstacles_*\n"
+~ show "  34_137_empty, 34_137_filled, 34_137_with_obstacles_*\n"
+~ show "  187_187_empty, 187_187_filled, 187_187_with_obstacles_*\n"
+~ show "  100_100, 200_200, 500_500, 1000_1000\n"
+nofun
+
+>.< Main entry point
+fun main nothing -> int
+~ if argc < 1
+~   show "Error: No map provided!\n\n"
+~   print_usage()
+~   push 84
+~ else
+~   string board = argv[0]
+~   string first_line = get_line(board, 0)
+~   int rows = parse_num_rows(first_line)
+~   if rows == 0
+~     show "Error: Invalid map format - could not parse number of rows\n"
+~     push 84
+~   else
+~     string second_line = get_line(board, 1)
+~     int cols = len(second_line)
+~     if cols == 0
+~       show "Error: Invalid map format - empty grid\n"
+~       push 84
+~     else
+~       int solution = solve_bsq(board, rows, cols)
+~       print_solution(board, rows, cols, solution)
+~       push 0
+~     noif
+~   noif
+~ noif
+nofun
+
+>.< Run the main function
+~ main()

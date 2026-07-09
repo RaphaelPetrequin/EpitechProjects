@@ -1,0 +1,24 @@
+# Build files
+build/
+*.o
+
+# VS Code
+.vscode/
+
+# Debug files
+vgcore.*
+log.bin
+*.log
+
+#Executable
+raytracer
+plugins/
+*.so
+
+# Temporary files
+images/
+temp.ppm
+temp.png
+temp.jpg
+
+scenes/obj/ignored

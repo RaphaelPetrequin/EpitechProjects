@@ -1,0 +1,7 @@
+itsame 16
+Undefi 10
+Undefined 8
+aller 5
+Undeal 3
+aller 3
+Undefined 0

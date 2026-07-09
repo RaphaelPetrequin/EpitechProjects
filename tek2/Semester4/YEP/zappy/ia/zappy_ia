@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+##
+## EPITECH PROJECT, 2025
+## zappy
+## File description:
+## Main entry point for the Zappy AI client.
+## Handles argument parsing, connection establishment, and main decision loop.
+##
+
+import argparse
+from network.client import AsyncZappyClient
+from network.protocol import AsyncZappyProtocol
+from core.brain import ZappyAI
+from sys import argv
+
+
+def parse_arguments():
+    """
+    Parses command-line arguments for port (-p), team name (-n), and hostname (-h).
+    Returns:
+        argparse.Namespace: Parsed arguments with attributes `p`, `n`, and `h`.
+    """
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("-p", type=int, required=True, help="Port to connect to")
+    parser.add_argument("-n", type=str, required=True, help="Team name")
+    parser.add_argument("-h", type=str, default="localhost", help="Hostname of the server")
+    return parser.parse_args()
+
+
+async def establish_connection() -> tuple:
+    """
+    Establishes a connection to the Zappy server using parsed arguments.
+    Performs the handshake with the server and retrieves slot/map info.
+    Returns:
+        tuple: (client, protocol, slots, map_size)
+    """
+    args = parse_arguments()
+
+    print(f"Connecting to {args.h}:{args.p} as {args.n}")
+    client = AsyncZappyClient(args.h, args.p, args.n)
+    await client.connect()
+    protocol = AsyncZappyProtocol(client)
+    slots, map_size = await protocol.handshake(args.n)
+    print(f"Connected with {slots.strip()} slots left.")
+
+    return client, protocol, slots, map_size
+
+
+async def main():
+    """
+    Main loop of the Zappy AI.
+    Establishes connection, initializes AI brain, and runs the decision loop.
+    Gracefully exits on keyboard interrupt.
+    """
+    client, protocol, slots, map_size = await establish_connection()
+    if map_size and slots:
+        print(f"Map size: {map_size.strip()}\nSlots available: {slots.strip()}\n")
+    executable_path = argv[0]
+    brain = ZappyAI(protocol, int(slots), executable_path)
+    try:
+        await brain.run()
+    except KeyboardInterrupt:
+        print("Exiting...")
+    finally:
+        try:
+            await client.close()
+        except ConnectionResetError:
+            exit(0)
+
+if __name__ == "__main__":
+    import asyncio
+    asyncio.run(main())

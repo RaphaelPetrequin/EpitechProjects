@@ -1,0 +1,48 @@
+name: testMiniLibC
+
+on:
+  push:
+    branches:
+      - 'main'
+
+jobs:
+
+  runCompilation:
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Launch make
+        run: make
+        timeout-minutes: 2
+
+      - name: Launch make fclean
+        run: make fclean
+
+      - name: Launch make re
+        run: make re
+        timeout-minutes: 2
+
+      - name: Launch make clean
+        run: make clean
+
+      - name: Verify library
+        run: |
+          if [ ! -x "libasm.so" ]; then
+            echo "Error: libasm.so is not found"
+            exit 1
+          fi
+
+  runTests:
+    needs: runCompilation
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Launch make run
+        run: make run
+        timeout-minutes: 2

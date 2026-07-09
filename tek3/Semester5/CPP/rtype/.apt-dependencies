@@ -1,0 +1,13 @@
+curl
+zip
+unzip
+tar
+build-essential
+cmake
+ninja-build
+git
+pkg-config
+libxinerama-dev
+libxcursor-dev
+xorg-dev
+libglu1-mesa-dev

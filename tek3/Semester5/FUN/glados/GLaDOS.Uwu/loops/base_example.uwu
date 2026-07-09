@@ -1,0 +1,25 @@
+<.<
+ . A big comment:
+ . BLablabla
+ . blabla
+>.>
+
+fun testLoop1 nothing -> int
+~ int b = 0
+~ loop i from 0 to 2
+~   show i
+~   b += 1
+~ noloop
+~ push b
+nofun
+
+fun testLoop2 int resultTestLoop1 -> int
+~ loop if resultTestLoop1 > 2
+~   resultTestLoop1 -= 1
+~ noloop
+~ push resultTestLoop1
+nofun
+
+~ int result1 = testLoop1()
+~ int result2 = testLoop2(result1)
+~ show result2

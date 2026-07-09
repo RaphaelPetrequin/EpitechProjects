@@ -1,0 +1,19 @@
+meta {
+  name: Get Partners
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{BaseUrl}}/partners
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

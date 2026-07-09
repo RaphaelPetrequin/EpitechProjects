@@ -1,0 +1,11 @@
+>.< Function that print the alphabet from Z to A
+fun myPrintRevalpha nothing -> int
+~ char letter = 'Z'
+~ loop if letter >= 'A'
+  ~ show letter
+  ~ letter--
+~ noloop
+~ push 0
+nofun
+
+~ myPrintRevalpha()

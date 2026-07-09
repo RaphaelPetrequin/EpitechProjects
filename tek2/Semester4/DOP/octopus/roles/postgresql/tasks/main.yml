@@ -1,0 +1,92 @@
+- name: Add PostgreSQL GPG key
+  apt_key:
+    url: https://www.postgresql.org/media/keys/ACCC4CF8.asc
+    state: present
+
+- name: Add PostgreSQL APT repository for bookworm
+  apt_repository:
+    repo: "deb http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main"
+    state: present
+    filename: 'pgdg'
+
+- name: Install PostgreSQL dependencies
+  apt:
+    name:
+      - python3-psycopg2
+      - postgresql-16
+    state: present
+    update_cache: yes
+
+- name: Copy pg_hba.conf to the VM
+  become: yes
+  copy:
+    src: pg_hba.conf
+    dest: /etc/postgresql/16/main/pg_hba.conf
+    owner: postgres
+    group: postgres
+    mode: '0644'
+
+- name: Start and enable PostgreSQL service
+  service:
+    name: postgresql
+    state: started
+    enabled: yes
+
+- name: Ensure database user exists
+  community.postgresql.postgresql_user:
+    name: paul
+    password: "{{ postgres_user_password }}"
+    login_db: postgres
+    state: present
+
+- name: Ensure Worker database user exists
+  community.postgresql.postgresql_user:
+    name: workeruser
+    password: "{{ postgres_user_password }}"
+    login_db: postgres
+    state: present
+
+- name: Ensure database exists
+  community.postgresql.postgresql_db:
+    name: paul
+    owner: paul
+    state: present
+
+- name: Copy schema.sql to the VM
+  become: yes
+  copy:
+    src: schema.sql
+    dest: /tmp/schema.sql
+    owner: postgres
+    group: postgres
+    mode: '0644'
+
+- name: Check if 'votes' table exists
+  become: yes
+  shell: sudo -u postgres psql -d paul -tAc "SELECT 1 FROM information_schema.tables WHERE table_name = 'votes'"
+  register: votes_table_check
+  changed_when: false
+  failed_when: false
+
+- name: Import schema if not applied
+  become: yes
+  shell: sudo -u postgres psql -d paul -f /tmp/schema.sql
+  when: votes_table_check.stdout != '1'
+
+- name: Grant SELECT on all tables in public schema to paul
+  become: yes
+  shell: |
+    sudo -u postgres psql -d paul -c "GRANT SELECT ON ALL TABLES IN SCHEMA public TO paul;"
+
+- name: Grant SELECT INSERT UPDATE on all tables in public schema to workeruser
+  become: yes
+  shell: |
+    sudo -u postgres psql -d paul -c "GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO workeruser;"
+
+
+- name: Allow PostgreSQL to listen on all interfaces
+  lineinfile:
+    path: /etc/postgresql/16/main/postgresql.conf
+    regexp: '^#?listen_addresses'
+    line: "listen_addresses = '*'"
+  notify: Restart PostgreSQL

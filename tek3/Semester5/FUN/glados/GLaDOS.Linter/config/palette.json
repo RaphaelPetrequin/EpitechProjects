@@ -1,0 +1,14 @@
+{
+    "colors": {
+        "keyword": "#2585B0",
+        "functions": "#F8AED5",
+        "comment": "#084B83",
+        "variables": "#BBE6E4",
+        "other_symbols": "#2585B0",
+        "number": "#BBE6E4",
+        "type": "#FF66B3",
+        "tilt": "#FF66B3",
+        "string": "#C3A8C7",
+        "operators": "#F8AED5"
+    }
+}

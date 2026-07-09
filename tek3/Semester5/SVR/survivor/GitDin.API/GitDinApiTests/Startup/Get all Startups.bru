@@ -1,0 +1,19 @@
+meta {
+  name: Get all Startups
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BaseUrl}}/startups/all
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

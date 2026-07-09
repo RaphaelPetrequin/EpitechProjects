@@ -1,0 +1,5 @@
+*.cor
+test/
+.vscode
+binaries
+test.s

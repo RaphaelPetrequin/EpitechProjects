@@ -1,0 +1,59 @@
+[[camera]]
+size = [1000, 1000]
+fov = 90
+position = [0, 0, 0]
+aperture = 0.3
+target = [0, 0, -1]
+
+[[Plane]]
+material = Lambertian
+position = [0, 0, -4.5]
+normal = [0, 0, 1]
+color = [25, 25, 25]
+
+[[Plane]]
+material = Lambertian
+position = [0, -1.5, 0]
+normal = [0, 1, 0]
+color = [204, 204, 204]
+
+[[Plane]]
+material = Lambertian
+position = [0, 1.5, 0]
+normal = [0, -1, 0]
+color = [25, 255, 25]
+
+[[Plane]]
+material = Lambertian
+position = [-1.5, 0, 0]
+normal = [1, 0, 0]
+color = [255, 25, 25]
+
+[[Plane]]
+material = Lambertian
+position = [1.5, 0, 0]
+normal = [-1, 0, 0]
+color = [25, 25, 255]
+
+[[Cube]]
+material = Light
+position = [0, -1.95, -3.0]
+size = 1.0
+color = [255, 255, 255]
+emission = 1.0
+
+[[Cube]]
+material = Light
+position = [0, 1.95, -3.0]
+size = 1.0
+color = [255, 255, 255]
+emission = 1.0
+
+[[Cone]]
+material = Lambertian
+position = [0.0, 1.5, -3.0]
+radius = 1.0
+height = 2.0
+color = [255, 255, 255]
+
+[[end]]

@@ -1,0 +1,7 @@
+---
+- name: Display completion message
+  debug:
+    msg:
+      - "✅ Whanos infrastructure deployed successfully!"
+      - "🌐 Jenkins: http://{{ hostvars[groups['jenkins'][0]].ansible_host }}:8080"
+      - "🚀 All components installed and ready."

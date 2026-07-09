@@ -1,0 +1,44 @@
+meta {
+  name: Bulk Post Investors
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BaseUrl}}/investors/bulk
+  body: json
+  auth: inherit
+}
+
+body:json {
+  [
+      {
+          "name": "BrightCapital",
+          "legal_status": "GmbH",
+          "address": "79 Venture Way, 86908 Portugal",
+          "email": "contact@brightcapital.com",
+          "phone": "+32 473 587 334",
+          "created_at": "2021-08-05",
+          "description": "Aims to drive urban development through innovation.",
+          "investor_type": "Family Office",
+          "investment_focus": "B2B",
+          "id": 1
+      },
+      {
+          "name": "FutureEdge",
+          "legal_status": "SARL",
+          "address": "99 Finance St., 87138 Denmark",
+          "email": "info@futureedge.app",
+          "phone": "+44 990 442 401",
+          "created_at": "2017-08-05",
+          "description": "Specialized in early-stage tech startups.",
+          "investor_type": "Corporate",
+          "investment_focus": "Green",
+          "id": 2
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

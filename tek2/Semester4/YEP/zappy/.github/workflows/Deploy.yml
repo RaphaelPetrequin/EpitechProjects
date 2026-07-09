@@ -1,0 +1,89 @@
+name: Deploy Shared Library and Executable
+
+on:
+  push:
+    branches:
+      - deploy
+  workflow_run:
+    workflows: ["Merge Dev to Main and Deploy Branches"]
+    types:
+      - completed
+
+jobs:
+  build:
+    runs-on: self-hosted
+    container: epitechcontent/epitest-docker
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set TERM variable
+        run: echo "TERM=xterm" >> $GITHUB_ENV
+
+      - name: Mark Repository as Safe
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          xargs -a .apt-dependencies sudo apt-get install -y
+
+      - name: Install Dependencies and Python 3.11
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y software-properties-common
+          sudo apt-get install -y python3.11 python3.11-venv python3.11-dev
+          sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
+
+
+      - name: Set up Python virtual environment and install deps
+        run: |
+          python3.11 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install cx-Freeze tensorflow==2.13.0
+
+      - name: Install raylib from source
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc make libgl1-mesa-dev libxcursor-dev libxrandr-dev libxinerama-dev libxi-dev
+          git clone https://github.com/raysan5/raylib.git /tmp/raylib
+          cd /tmp/raylib
+          git checkout 4.5.0
+          mkdir build && cd build
+          cmake ..
+          make -j$(nproc)
+          sudo make install
+          sudo ldconfig
+
+      - name: Launch make re
+        run: make re
+        timeout-minutes: 3
+
+      - name: Build Python Executable with cx_Freeze
+        run: |
+          .venv/bin/python ia/setup.py build
+
+      - name: Create Tag
+        id: create_tag
+        run: |
+          MAJOR=$(( ${{ github.run_number }} / 100 + 1 ))
+          MINOR=$(( (${{ github.run_number }} / 10) % 10 ))
+          PATCH=$(( ${{ github.run_number }} % 10 ))
+          TAG="v${MAJOR}.${MINOR}.${PATCH}"
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          git tag $TAG
+          git push origin $TAG
+
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          files: |
+            zappy_gui
+            zappy_server
+            files: |
+            build/exe.linux-x86_64-3.11/ZappyIA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

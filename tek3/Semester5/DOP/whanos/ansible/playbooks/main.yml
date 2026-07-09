@@ -1,0 +1,20 @@
+---
+- name: Deploy full Whanos infrastructure
+  hosts: all
+  become: true
+
+  roles:
+    - role: provision
+      tags: [provision]
+
+    - role: deploy
+      tags: [deploy]
+
+    - role: jenkins
+      tags: [jenkins]
+
+    - role: registry
+      tags: [registry]
+
+    - role: finalize
+      tags: [finalize]

@@ -1,0 +1,7 @@
+*.txt
+.vscode
+a.out
+code_d11.cpp
+test*
+
+IObject.hpp

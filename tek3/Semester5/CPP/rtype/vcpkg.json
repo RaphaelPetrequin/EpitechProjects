@@ -1,0 +1,13 @@
+{
+  "name": "r-type",
+  "version": "1.0.0",
+  "builtin-baseline": "71564059eef734919d637badaed57258d62087a1",
+  "dependencies": [
+    "raylib",
+    "glfw3",
+    "asio",
+    { "name": "flatbuffers", "version>=": "25.2.10" },
+    "nlohmann-json",
+    "curl"
+  ]
+}

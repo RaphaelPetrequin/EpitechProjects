@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* ----------------------------
+   Palette (Tailwind 4.x @theme)
+----------------------------- */
+@theme {
+  --color-bg: #f0f0f3;
+  --color-fg: #ffffff;
+  --color-panel: #C174F2;
+  --color-border: #ffffff;
+  --color-accent: #C174F2;
+  --color-topbar: #545f79;
+  --color-sidebar: #1c232d;
+  --color-jeb: #1c232d;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* 👇 Font tokens */
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+}
+
+/* ----------------------------
+   Font-face declarations
+----------------------------- */
+@font-face {
+  font-family: "Montserrat";
+  src: url("./fonts/MontserratRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("./fonts/MontserratBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("./fonts/Montserrat-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("./fonts/OpenSansRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("./fonts/OpenSansBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("./fonts/OpenSansItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ----------------------------
+   Variables globales
+----------------------------- */
+:root {
+  --sidebar-width: 220px;
+}
+
+/* ----------------------------
+   Reset & layout de base
+----------------------------- */
+html, body, #app {
+  height: 100%;
+}
+
+html {
+  font-size: 22px; /* ~137% zoom */
+}
+
+/* ----------------------------
+   Utilitaires custom
+----------------------------- */
+body {
+  @apply bg-bg text-fg;
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.card {
+  @apply bg-panel text-fg p-4;
+}
+
+.hr {
+  @apply border-t border-border;
+}
+
+.shadow-bl {
+  box-shadow: -16px 16px 32px 0 rgba(0,0,0,0.30);
+}

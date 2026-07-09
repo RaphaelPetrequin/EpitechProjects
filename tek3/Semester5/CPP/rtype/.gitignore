@@ -1,0 +1,48 @@
+# Build files
+build/
+*.o
+
+# VS Code
+.vscode/*
+!.vscode/tasks.json
+!.vscode/keybindings.json
+
+# Debug files
+vgcore.*
+log.bin
+*.log
+
+#Executable
+r-type_server
+r-type_client
+*.exe
+
+#Shared Libraries
+*.so
+*.dll
+*.tar.gz
+*.dylib
+*.lib
+*.exp
+
+#Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg
+
+#Graphs
+graphs/
+
+#Config files
+game.cfg
+
+#env
+.env
+.venv
+venv/
+
+# Snake ECS
+snake_ecs

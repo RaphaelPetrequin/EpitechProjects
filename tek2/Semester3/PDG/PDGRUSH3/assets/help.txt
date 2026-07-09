@@ -1,0 +1,32 @@
+=========================================
+            MyGKrellm - Help
+=========================================
+
+MyGKrellm is a system monitoring tool designed to provide real-time information
+about various system modules like CPU, RAM, Battery, and more.
+It offers two display modes: **Graphical Mode** and **Text Mode**.
+
+Usage:
+-----------
+
+./MyGKrellm -mode
+
+Parameters:
+-----------
+-mode           Specify the display mode for the application.
+                -g or --graphical: Launch in Graphical Mode (using SFML).
+                -t or --text: Launch in Text Mode (using Ncurses).
+                -t is the default mode if no flag is provided.
+
+Keybindings:
+-----------
+    M               Switch between display modes at runtime.
+    Q               Quit the application.
+    D               Display detailed information for the selected module.
+    ENTER           Hide/Display the information of the selected module.
+
+    Navigation:
+    UP              Move to the previous module.
+    DOWN            Move to the next module.
+    LEFT            Move the selected module to the previous position.
+    RIGHT           Move the selected module to the next position.

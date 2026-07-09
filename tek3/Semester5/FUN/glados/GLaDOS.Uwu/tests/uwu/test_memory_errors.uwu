@@ -1,0 +1,249 @@
+>.< UwU Memory Error Messages Test Suite
+>.< This file tests that memory errors produce correct error messages
+
+fun test_header string name -> nothing
+~ show "\n===== "
+~ show name
+~ show " =====\n"
+nofun
+
+fun show_expected string error_type -> nothing
+~ show "Expected error: "
+~ show error_type
+~ show "\n"
+nofun
+
+>.< =====================
+>.< TEST 1: Double Free Error
+>.< Expected: "double free: <address>"
+>.< =====================
+fun test_double_free nothing -> nothing
+~ test_header("Double Free Error Test")
+~ show "Allocating memory...\n"
+~ pointew ptr = mawwoc(100)
+~ show "First free (valid)...\n"
+~ fwee(ptr)
+~ show "Second free (SHOULD ERROR)...\n"
+~ show_expected("double free: <address>")
+>.< Uncomment to trigger:
+>.< ~ fwee(ptr)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 2: Use After Free Error
+>.< Expected: "use after free: <address>"
+>.< =====================
+fun test_use_after_free nothing -> nothing
+~ test_header("Use After Free Error Test")
+~ show "Allocating memory...\n"
+~ pointew ptr = mawwoc(100)
+~ memwwite(ptr, 0, 42)
+~ show "Freeing memory...\n"
+~ fwee(ptr)
+~ show "Reading from freed memory (SHOULD ERROR)...\n"
+~ show_expected("use after free: <address>")
+>.< Uncomment to trigger:
+>.< ~ int val = memwead(ptr, 0)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 3: Write After Free Error
+>.< Expected: "use after free: <address>"
+>.< =====================
+fun test_write_after_free nothing -> nothing
+~ test_header("Write After Free Error Test")
+~ show "Allocating memory...\n"
+~ pointew ptr = mawwoc(100)
+~ show "Freeing memory...\n"
+~ fwee(ptr)
+~ show "Writing to freed memory (SHOULD ERROR)...\n"
+~ show_expected("use after free: <address>")
+>.< Uncomment to trigger:
+>.< ~ memwwite(ptr, 0, 99)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 4: Out of Bounds Read Error
+>.< Expected: "out of bounds access at <addr>[<offset>]"
+>.< =====================
+fun test_out_of_bounds_read nothing -> nothing
+~ test_header("Out of Bounds Read Error Test")
+~ show "Allocating 10 bytes...\n"
+~ pointew ptr = mawwoc(10)
+~ show "Reading at offset 50 (SHOULD ERROR)...\n"
+~ show_expected("out of bounds access at <addr>[50]")
+>.< Uncomment to trigger:
+>.< ~ int val = memwead(ptr, 50)
+~ fwee(ptr)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 5: Out of Bounds Write Error
+>.< Expected: "out of bounds access at <addr>[<offset>]"
+>.< =====================
+fun test_out_of_bounds_write nothing -> nothing
+~ test_header("Out of Bounds Write Error Test")
+~ show "Allocating 10 bytes...\n"
+~ pointew ptr = mawwoc(10)
+~ show "Writing at offset 100 (SHOULD ERROR)...\n"
+~ show_expected("out of bounds access at <addr>[100]")
+>.< Uncomment to trigger:
+>.< ~ memwwite(ptr, 100, 42)
+~ fwee(ptr)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 6: Negative Offset Error
+>.< Expected: "out of bounds access at <addr>[-1]"
+>.< =====================
+fun test_negative_offset nothing -> nothing
+~ test_header("Negative Offset Error Test")
+~ show "Allocating 10 bytes...\n"
+~ pointew ptr = mawwoc(10)
+~ show "Reading at offset -1 (SHOULD ERROR)...\n"
+~ show_expected("out of bounds access at <addr>[-1]")
+>.< Uncomment to trigger:
+>.< ~ int val = memwead(ptr, 0 - 1)
+~ fwee(ptr)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 7: Zero Size Allocation Error
+>.< Expected: "allocation failed for size 0"
+>.< =====================
+fun test_zero_alloc nothing -> nothing
+~ test_header("Zero Size Allocation Error Test")
+~ show "Attempting to allocate 0 bytes (SHOULD ERROR)...\n"
+~ show_expected("allocation failed for size 0")
+>.< Uncomment to trigger:
+>.< ~ pointew ptr = mawwoc(0)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 8: Negative Size Allocation Error
+>.< Expected: "allocation failed for size <negative>"
+>.< =====================
+fun test_negative_alloc nothing -> nothing
+~ test_header("Negative Size Allocation Error Test")
+~ show "Attempting to allocate -10 bytes (SHOULD ERROR)...\n"
+~ show_expected("allocation failed for size -10")
+>.< Uncomment to trigger:
+>.< ~ pointew ptr = mawwoc(0 - 10)
+~ show "Skipped to avoid crash - uncomment to test\n"
+nofun
+
+>.< =====================
+>.< TEST 9: Invalid Pointer Error
+>.< Expected: "invalid pointer: <address>"
+>.< =====================
+fun test_invalid_pointer nothing -> nothing
+~ test_header("Invalid Pointer Error Test")
+~ show "Attempting to free invalid address (SHOULD ERROR)...\n"
+~ show_expected("invalid pointer: <address>")
+>.< This would require directly constructing an invalid pointer
+~ show "Cannot construct invalid pointer in UwU - test in Haskell\n"
+nofun
+
+>.< =====================
+>.< TEST 10: Error Message Format Verification
+>.< Shows all expected error message formats
+>.< =====================
+fun test_error_formats nothing -> nothing
+~ test_header("Error Message Formats Reference")
+~ show "\n"
+~ show "Memory Error Message Formats:\n"
+~ show "=============================\n"
+~ show "\n"
+~ show "1. Null Pointer Access:\n"
+~ show "   Format: 'null pointer access'\n"
+~ show "   Cause: Dereferencing a null pointer\n"
+~ show "\n"
+~ show "2. Invalid Pointer:\n"
+~ show "   Format: 'invalid pointer: <address>'\n"
+~ show "   Example: 'invalid pointer: 999'\n"
+~ show "   Cause: Using an unallocated address\n"
+~ show "\n"
+~ show "3. Double Free:\n"
+~ show "   Format: 'double free: <address>'\n"
+~ show "   Example: 'double free: 100'\n"
+~ show "   Cause: Freeing already freed memory\n"
+~ show "\n"
+~ show "4. Out of Bounds:\n"
+~ show "   Format: 'out of bounds access at <addr>[<offset>]'\n"
+~ show "   Example: 'out of bounds access at 50[10]'\n"
+~ show "   Cause: Accessing beyond allocated size\n"
+~ show "\n"
+~ show "5. Allocation Failed:\n"
+~ show "   Format: 'allocation failed for size <size>'\n"
+~ show "   Example: 'allocation failed for size 0'\n"
+~ show "   Cause: Invalid allocation size (0 or negative)\n"
+~ show "\n"
+~ show "6. Use After Free:\n"
+~ show "   Format: 'use after free: <address>'\n"
+~ show "   Example: 'use after free: 75'\n"
+~ show "   Cause: Accessing memory after it was freed\n"
+~ show "\n"
+nofun
+
+>.< =====================
+>.< TEST 11: UwUgrind Error Reporting
+>.< Shows how UwUgrind reports errors
+>.< =====================
+fun test_uwugrind_error_report nothing -> nothing
+~ test_header("UwUgrind Error Reporting")
+~ show "\n"
+~ show "UwUgrind Error Report Format:\n"
+~ show "==============================\n"
+~ show "\n"
+~ show "==UwUgrind== ERROR SUMMARY:\n"
+~ show "==UwUgrind==     double frees: N\n"
+~ show "==UwUgrind==     use after free: N\n"
+~ show "==UwUgrind==     out of bounds: N\n"
+~ show "==UwUgrind==     null accesses: N\n"
+~ show "\n"
+~ show "When running with --uwugrind, all memory errors\n"
+~ show "are tracked and reported at the end of execution.\n"
+~ show "\n"
+nofun
+
+>.< =====================
+>.< MAIN: Run All Error Tests
+>.< =====================
+fun main nothing -> int
+~ show "========================================\n"
+~ show "    UwU Memory Error Messages Tests    \n"
+~ show "========================================\n"
+~ show "\n"
+~ show "NOTE: Most error-triggering code is commented out\n"
+~ show "to prevent program crashes during normal testing.\n"
+~ show "Uncomment specific tests to verify error messages.\n"
+~ show "\n"
+
+>.< Run all tests
+~ test_double_free()
+~ test_use_after_free()
+~ test_write_after_free()
+~ test_out_of_bounds_read()
+~ test_out_of_bounds_write()
+~ test_negative_offset()
+~ test_zero_alloc()
+~ test_negative_alloc()
+~ test_invalid_pointer()
+~ test_error_formats()
+~ test_uwugrind_error_report()
+
+~ show "\n========================================\n"
+~ show "    Error Message Tests Completed      \n"
+~ show "========================================\n"
+~ push 0
+nofun
+
+>.< Run main
+~ main()

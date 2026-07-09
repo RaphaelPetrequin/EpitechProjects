@@ -1,0 +1,63 @@
+- name: Clone Kubespray repository
+  git:
+    repo: "{{ kubespray_repo }}"
+    dest: "{{ deploy_path }}/kubespray"
+    version: master
+    force: yes
+
+- name: Determine default Python 3 version
+  command: python3 --version
+  register: python_version
+  changed_when: false
+
+- name: Set Python major.minor version fact
+  set_fact:
+    python_major_minor: "{{ python_version.stdout.split()[1].split('.')[:2] | join('.') }}"
+
+- name: Install Python venv and pip packages
+  apt:
+    name:
+      - "python{{ python_major_minor }}-venv"
+      - "python{{ python_major_minor }}-distutils"
+      - python3-pip
+    state: present
+    update_cache: yes
+
+- name: Create Python virtual environment for Kubespray
+  command: "python{{ python_major_minor }} -m venv {{ deploy_path }}/kubespray/venv"
+  args:
+    creates: "{{ deploy_path }}/kubespray/venv"
+
+- name: Upgrade pip, setuptools, wheel inside venv
+  command: "{{ deploy_path }}/kubespray/venv/bin/python -m pip install --upgrade pip setuptools wheel"
+
+- name: Install Kubespray dependencies in venv (compatible Ansible)
+  command: >
+    {{ deploy_path }}/kubespray/venv/bin/pip install
+    "ansible>=2.17.18,<2.18"
+    jinja2
+    netaddr
+    pyyaml
+    jmespath
+    cryptography
+    ruamel.yaml
+    jsonschema
+
+- name: Copy inventory sample for Whanos cluster
+  command: >
+    cp -rfp {{ deploy_path }}/kubespray/inventory/sample {{ deploy_path }}/kubespray/inventory/whanos
+  args:
+    creates: "{{ deploy_path }}/kubespray/inventory/whanos"
+
+- name: Replace hosts.ini with our configuration
+  copy:
+    src: "{{ playbook_dir }}/../inventory/hosts.ini"
+    dest: "{{ deploy_path }}/kubespray/inventory/whanos/hosts.ini"
+
+- name: Deploy Kubernetes cluster using Kubespray inside venv
+  command: >
+    {{ deploy_path }}/kubespray/venv/bin/ansible-playbook
+    -i inventory/whanos/hosts.ini
+    cluster.yml
+  args:
+    chdir: "{{ deploy_path }}/kubespray"

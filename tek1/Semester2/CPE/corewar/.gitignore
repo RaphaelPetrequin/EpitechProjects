@@ -1,0 +1,6 @@
+binaries
+corewar
+*.o
+.vscode
+vm
+media

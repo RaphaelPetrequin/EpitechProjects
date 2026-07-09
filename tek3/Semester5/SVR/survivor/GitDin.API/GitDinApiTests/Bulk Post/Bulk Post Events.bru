@@ -1,0 +1,38 @@
+meta {
+  name: Bulk Post Events
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{BaseUrl}}/events/bulk
+  body: json
+  auth: inherit
+}
+
+body:json {
+  [
+      {
+          "name": "4YFN @ MWC Barcelona",
+          "dates": "2026-03-06",
+          "location": "Barcelone, Espagne",
+          "description": "Join us for 4YFN @ MWC Barcelona, a premier event.",
+          "event_type": "Pitch Session",
+          "target_audience": "Startups",
+          "id": 1
+      },
+      {
+          "name": "Hello Tomorrow Global Summit",
+          "dates": "2026-03-13",
+          "location": "Paris, France",
+          "description": "Join us for Hello Tomorrow Global Summit, a premier event.",
+          "event_type": "Conference",
+          "target_audience": "Investors",
+          "id": 2
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

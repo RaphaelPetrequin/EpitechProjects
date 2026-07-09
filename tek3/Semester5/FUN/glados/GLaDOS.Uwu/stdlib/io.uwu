@@ -1,0 +1,109 @@
+>.< UwU Standard Library - I/O Module
+
+>.< Prints a newline
+fun println nothing -> nothing
+~ show '\n'
+nofun
+
+>.< Prints an integer followed by a newline
+fun print_int int n -> nothing
+~ show n
+~ show '\n'
+nofun
+
+>.< Prints a string followed by a newline
+fun print_str string str -> nothing
+~ show str
+~ show '\n'
+nofun
+
+>.< Prints a character followed by a newline
+fun print_char char c -> nothing
+~ show c
+~ show '\n'
+nofun
+
+>.< Prints a boolean as "true" or "false"
+fun print_bool bool b -> nothing
+~ if b
+~   show "true"
+~ else
+~   show "false"
+~ noif
+~ show '\n'
+nofun
+
+>.< Prints n newlines
+fun print_newlines int n -> nothing
+~ loop i from 1 to n
+~   show '\n'
+~ noloop
+nofun
+
+>.< Prints a string n times
+fun print_repeat string str, int n -> nothing
+~ loop i from 1 to n
+~   show str
+~ noloop
+nofun
+
+>.< Prints a horizontal line of dashes
+fun print_line int width -> nothing
+~ loop i from 1 to width
+~   show '-'
+~ noloop
+~ show '\n'
+nofun
+
+>.< Prints a horizontal line with a custom character
+fun print_line_char int width, char c -> nothing
+~ loop i from 1 to width
+~   show c
+~ noloop
+~ show '\n'
+nofun
+
+>.< Prints spaces for indentation
+fun print_indent int spaces -> nothing
+~ loop i from 1 to spaces
+~   show ' '
+~ noloop
+nofun
+
+>.< Prints a list of integers with commas
+fun print_list list int lst -> nothing
+~ int length = len(lst)
+~ show '['
+~ int i = 0
+~ loop if i < length
+~   show lst[i]
+~   if i < length - 1
+~     show ", "
+~   noif
+~   i += 1
+~ noloop
+~ show ']'
+~ show '\n'
+nofun
+
+>.< Prints a simple box around text
+fun print_box string text -> nothing
+~ int text_len = len(text)
+~ int box_width = text_len + 4
+~ show '+'
+~ loop i from 1 to box_width - 2
+~   show '-'
+~ noloop
+~ show '+'
+~ show '\n'
+~ show "| "
+~ show text
+~ show " |"
+~ show '\n'
+~ show '+'
+~ loop i from 1 to box_width - 2
+~   show '-'
+~ noloop
+~ show '+'
+~ show '\n'
+nofun

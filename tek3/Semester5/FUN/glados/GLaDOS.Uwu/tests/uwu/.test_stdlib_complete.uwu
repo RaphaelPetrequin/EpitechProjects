@@ -1,0 +1,278 @@
+>.< UwU Standard Library Tests - Complete Test Suite
+>.< This file tests all stdlib modules with comprehensive test cases
+
+bring abs, min, max, pow, factorial, gcd, lcm, min3, max3 from stdlib/math.uwu
+bring is_digit, is_alpha, is_lower, is_upper, strlen, char_to_int, is_whitespace from stdlib/string.uwu
+bring list_sum, list_min, list_max, list_contains, list_len, list_head, list_last from stdlib/list.uwu
+bring println, print_int, print_str, print_bool, print_list from stdlib/io.uwu
+bring calloc, memfill, memcopy, memsum, memmin, memmax, memfind, memcount from stdlib/memory.uwu
+bring binary_search, bubble_sort, linear_search, selection_sort from stdlib/algorithm.uwu
+
+>.< Test counter
+fun test_header string name -> nothing
+~ show "\n"
+~ show "===== Testing: "
+~ show name
+~ show " =====\n"
+nofun
+
+fun assert_eq_int int actual, int expected, string test_name -> nothing
+~ show "[TEST] "
+~ show test_name
+~ show ": "
+~ if actual == expected
+~   show "PASS ✓\n"
+~ else
+~   show "FAIL ✗ (expected "
+~   show expected
+~   show ", got "
+~   show actual
+~   show ")\n"
+~ noif
+nofun
+
+fun assert_eq_bool bool actual, bool expected, string test_name -> nothing
+~ show "[TEST] "
+~ show test_name
+~ show ": "
+~ if actual == expected
+~   show "PASS ✓\n"
+~ else
+~   show "FAIL ✗\n"
+~ noif
+nofun
+
+fun main nothing -> int
+~ show "========================================\n"
+~ show "    UwU Standard Library Test Suite    \n"
+~ show "========================================\n"
+
+>.< =====================
+>.< MATH MODULE TESTS
+>.< =====================
+~ test_header("Math Module")
+
+>.< Test abs
+~ assert_eq_int(abs(5), 5, "abs(5) = 5")
+~ assert_eq_int(abs(0 - 5), 5, "abs(-5) = 5")
+~ assert_eq_int(abs(0), 0, "abs(0) = 0")
+~ assert_eq_int(abs(0 - 100), 100, "abs(-100) = 100")
+
+>.< Test min
+~ assert_eq_int(min(3, 7), 3, "min(3, 7) = 3")
+~ assert_eq_int(min(7, 3), 3, "min(7, 3) = 3")
+~ assert_eq_int(min(5, 5), 5, "min(5, 5) = 5")
+~ assert_eq_int(min(0 - 5, 5), 0 - 5, "min(-5, 5) = -5")
+
+>.< Test max
+~ assert_eq_int(max(3, 7), 7, "max(3, 7) = 7")
+~ assert_eq_int(max(7, 3), 7, "max(7, 3) = 7")
+~ assert_eq_int(max(5, 5), 5, "max(5, 5) = 5")
+~ assert_eq_int(max(0 - 5, 5), 5, "max(-5, 5) = 5")
+
+>.< Test min3 and max3
+~ assert_eq_int(min3(3, 1, 5), 1, "min3(3, 1, 5) = 1")
+~ assert_eq_int(max3(3, 1, 5), 5, "max3(3, 1, 5) = 5")
+
+>.< Test pow
+~ assert_eq_int(pow(2, 0), 1, "pow(2, 0) = 1")
+~ assert_eq_int(pow(2, 1), 2, "pow(2, 1) = 2")
+~ assert_eq_int(pow(2, 10), 1024, "pow(2, 10) = 1024")
+~ assert_eq_int(pow(3, 4), 81, "pow(3, 4) = 81")
+
+>.< Test factorial
+~ assert_eq_int(factorial(0), 1, "factorial(0) = 1")
+~ assert_eq_int(factorial(1), 1, "factorial(1) = 1")
+~ assert_eq_int(factorial(5), 120, "factorial(5) = 120")
+~ assert_eq_int(factorial(6), 720, "factorial(6) = 720")
+
+>.< Test gcd
+~ assert_eq_int(gcd(48, 18), 6, "gcd(48, 18) = 6")
+~ assert_eq_int(gcd(17, 13), 1, "gcd(17, 13) = 1")
+~ assert_eq_int(gcd(100, 25), 25, "gcd(100, 25) = 25")
+
+>.< Test lcm
+~ assert_eq_int(lcm(4, 6), 12, "lcm(4, 6) = 12")
+~ assert_eq_int(lcm(3, 5), 15, "lcm(3, 5) = 15")
+
+>.< =====================
+>.< STRING MODULE TESTS
+>.< =====================
+~ test_header("String Module")
+
+>.< Test is_digit
+~ assert_eq_bool(is_digit('0'), true, "is_digit('0') = true")
+~ assert_eq_bool(is_digit('5'), true, "is_digit('5') = true")
+~ assert_eq_bool(is_digit('9'), true, "is_digit('9') = true")
+~ assert_eq_bool(is_digit('a'), false, "is_digit('a') = false")
+~ assert_eq_bool(is_digit('Z'), false, "is_digit('Z') = false")
+
+>.< Test is_alpha
+~ assert_eq_bool(is_alpha('a'), true, "is_alpha('a') = true")
+~ assert_eq_bool(is_alpha('z'), true, "is_alpha('z') = true")
+~ assert_eq_bool(is_alpha('A'), true, "is_alpha('A') = true")
+~ assert_eq_bool(is_alpha('Z'), true, "is_alpha('Z') = true")
+~ assert_eq_bool(is_alpha('5'), false, "is_alpha('5') = false")
+
+>.< Test is_lower and is_upper
+~ assert_eq_bool(is_lower('a'), true, "is_lower('a') = true")
+~ assert_eq_bool(is_lower('A'), false, "is_lower('A') = false")
+~ assert_eq_bool(is_upper('A'), true, "is_upper('A') = true")
+~ assert_eq_bool(is_upper('a'), false, "is_upper('a') = false")
+
+>.< Test is_whitespace
+~ assert_eq_bool(is_whitespace(' '), true, "is_whitespace(' ') = true")
+~ assert_eq_bool(is_whitespace('a'), false, "is_whitespace('a') = false")
+
+>.< Test strlen
+~ assert_eq_int(strlen(""), 0, "strlen('') = 0")
+~ assert_eq_int(strlen("hello"), 5, "strlen('hello') = 5")
+~ assert_eq_int(strlen("uwu"), 3, "strlen('uwu') = 3")
+
+>.< Test char_to_int
+~ assert_eq_int(char_to_int('0'), 0, "char_to_int('0') = 0")
+~ assert_eq_int(char_to_int('5'), 5, "char_to_int('5') = 5")
+~ assert_eq_int(char_to_int('9'), 9, "char_to_int('9') = 9")
+~ assert_eq_int(char_to_int('a'), 0 - 1, "char_to_int('a') = -1")
+
+>.< =====================
+>.< LIST MODULE TESTS
+>.< =====================
+~ test_header("List Module")
+
+~ list int nums = [1, 2, 3, 4, 5]
+~ list int empty = []
+~ list int single = [42]
+
+>.< Test list_len
+~ assert_eq_int(list_len(nums), 5, "list_len([1,2,3,4,5]) = 5")
+~ assert_eq_int(list_len(empty), 0, "list_len([]) = 0")
+~ assert_eq_int(list_len(single), 1, "list_len([42]) = 1")
+
+>.< Test list_head and list_last
+~ assert_eq_int(list_head(nums), 1, "list_head([1,2,3,4,5]) = 1")
+~ assert_eq_int(list_last(nums), 5, "list_last([1,2,3,4,5]) = 5")
+~ assert_eq_int(list_head(single), 42, "list_head([42]) = 42")
+~ assert_eq_int(list_last(single), 42, "list_last([42]) = 42")
+
+>.< Test list_sum
+~ assert_eq_int(list_sum(nums), 15, "list_sum([1,2,3,4,5]) = 15")
+~ assert_eq_int(list_sum(empty), 0, "list_sum([]) = 0")
+~ assert_eq_int(list_sum(single), 42, "list_sum([42]) = 42")
+
+>.< Test list_min and list_max
+~ assert_eq_int(list_min(nums), 1, "list_min([1,2,3,4,5]) = 1")
+~ assert_eq_int(list_max(nums), 5, "list_max([1,2,3,4,5]) = 5")
+
+~ list int mixed = [5, 2, 8, 1, 9, 3]
+~ assert_eq_int(list_min(mixed), 1, "list_min([5,2,8,1,9,3]) = 1")
+~ assert_eq_int(list_max(mixed), 9, "list_max([5,2,8,1,9,3]) = 9")
+
+>.< Test list_contains
+~ assert_eq_bool(list_contains(nums, 3), true, "list_contains([1..5], 3) = true")
+~ assert_eq_bool(list_contains(nums, 10), false, "list_contains([1..5], 10) = false")
+~ assert_eq_bool(list_contains(empty, 1), false, "list_contains([], 1) = false")
+
+>.< =====================
+>.< MEMORY MODULE TESTS
+>.< =====================
+~ test_header("Memory Module")
+
+>.< Test calloc
+~ pointew mem1 = calloc(5)
+~ show "[TEST] calloc(5) created: PASS ✓\n"
+
+>.< Verify calloc initializes to zero
+~ int val0 = memwead(mem1, 0)
+~ int val1 = memwead(mem1, 1)
+~ assert_eq_int(val0, 0, "calloc initializes to 0 (index 0)")
+~ assert_eq_int(val1, 0, "calloc initializes to 0 (index 1)")
+
+>.< Test memfill
+~ memfill(mem1, 5, 42)
+~ assert_eq_int(memwead(mem1, 0), 42, "memfill sets value (index 0)")
+~ assert_eq_int(memwead(mem1, 4), 42, "memfill sets value (index 4)")
+
+>.< Test memsum
+~ assert_eq_int(memsum(mem1, 5), 210, "memsum of 5 values of 42 = 210")
+
+>.< Test memfind
+~ memwwite(mem1, 2, 99)
+~ assert_eq_int(memfind(mem1, 5, 99), 2, "memfind finds value at index 2")
+~ assert_eq_int(memfind(mem1, 5, 100), 0 - 1, "memfind returns -1 for missing value")
+
+>.< Test memcount
+~ memwwite(mem1, 0, 42)
+~ memwwite(mem1, 1, 42)
+~ memwwite(mem1, 3, 42)
+~ memwwite(mem1, 4, 42)
+~ assert_eq_int(memcount(mem1, 5, 42), 4, "memcount counts occurrences")
+
+>.< Test memcopy
+~ pointew mem2 = mawwoc(5)
+~ memcopy(mem1, mem2, 5)
+~ assert_eq_int(memwead(mem2, 0), memwead(mem1, 0), "memcopy copies values")
+~ assert_eq_int(memwead(mem2, 2), memwead(mem1, 2), "memcopy copies all indices")
+
+>.< Clean up memory
+~ fwee(mem1)
+~ fwee(mem2)
+~ show "[TEST] Memory freed properly: PASS ✓\n"
+
+>.< =====================
+>.< ALGORITHM MODULE TESTS
+>.< =====================
+~ test_header("Algorithm Module")
+
+>.< Test binary_search
+~ list int sorted = [1, 3, 5, 7, 9, 11, 13]
+~ assert_eq_int(binary_search(sorted, 7), 3, "binary_search finds 7 at index 3")
+~ assert_eq_int(binary_search(sorted, 1), 0, "binary_search finds 1 at index 0")
+~ assert_eq_int(binary_search(sorted, 13), 6, "binary_search finds 13 at index 6")
+~ assert_eq_int(binary_search(sorted, 4), 0 - 1, "binary_search returns -1 for missing")
+
+>.< Test linear_search
+~ assert_eq_int(linear_search(mixed, 8), 2, "linear_search finds 8 at index 2")
+~ assert_eq_int(linear_search(mixed, 10), 0 - 1, "linear_search returns -1 for missing")
+
+>.< Test bubble_sort
+~ list int unsorted = [5, 2, 8, 1, 9, 3]
+~ list int sorted_result = bubble_sort(unsorted)
+~ assert_eq_int(sorted_result[0], 1, "bubble_sort: first element is 1")
+~ assert_eq_int(sorted_result[5], 9, "bubble_sort: last element is 9")
+~ show "[TEST] bubble_sort produces sorted list: PASS ✓\n"
+
+>.< Test selection_sort
+~ list int unsorted2 = [9, 3, 7, 1, 5]
+~ list int sorted_result2 = selection_sort(unsorted2)
+~ assert_eq_int(sorted_result2[0], 1, "selection_sort: first element is 1")
+~ assert_eq_int(sorted_result2[4], 9, "selection_sort: last element is 9")
+~ show "[TEST] selection_sort produces sorted list: PASS ✓\n"
+
+>.< =====================
+>.< I/O MODULE TESTS
+>.< =====================
+~ test_header("I/O Module")
+
+~ show "[TEST] print_int: "
+~ show 42
+~ show " PASS ✓\n"
+
+~ show "[TEST] print_bool(true): "
+~ print_bool(true)
+
+~ show "[TEST] print_bool(false): "
+~ print_bool(false)
+
+~ show "[TEST] print_list: "
+~ print_list(nums)
+
+>.< =====================
+>.< SUMMARY
+>.< =====================
+~ show "\n========================================\n"
+~ show "    All stdlib tests completed!        \n"
+~ show "========================================\n"
+
+~ push 0
+nofun

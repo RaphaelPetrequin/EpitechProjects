@@ -1,0 +1,20 @@
+name: glados-uwu
+base: core22
+summary: GLaDOS - Functional VM written in Haskell
+description: Functional VM written in Haskell
+grade: stable
+confinement: strict
+version: '0.0.0'  # replaced in pipeline
+
+parts:
+  glados-uwu:
+    plugin: nil
+    source: .
+    override-build: |
+      install -Dm755 bin/glados-uwu-exe $SNAPCRAFT_PART_INSTALL/bin/glados-uwu-exe
+      snapcraftctl build
+
+
+apps:
+  glados-uwu:
+    command: bin/glados-uwu-exe

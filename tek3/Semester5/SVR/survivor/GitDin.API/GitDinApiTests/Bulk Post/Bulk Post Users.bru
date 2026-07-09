@@ -1,0 +1,28 @@
+meta {
+  name: Bulk Post Users
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BaseUrl}}/users/bulk
+  body: json
+  auth: inherit
+}
+
+body:json {
+  [
+      {
+          "email": "admin@jeb.com",
+          "name": "Victoria",
+          "role": "admin",
+          "founder_id": null,
+          "investor_id": null,
+          "id": 1
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

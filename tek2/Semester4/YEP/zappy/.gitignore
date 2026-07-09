@@ -1,0 +1,37 @@
+# Build files
+build/
+*.o
+*.out
+*.a
+__pycache__
+zappy-env
+model.h5
+
+# VS Code
+.vscode/
+
+# Debug files
+vgcore.*
+log.bin
+*.log
+
+#Executable
+zappy_gui
+zappy_ia
+!ia/zappy_ia
+zappy_server
+test_client
+zappy_gui.AppImage
+
+# Object files
+*.o
+output/
+
+# Temporary files
+*.log
+
+ref/
+
+# Python cache
+*.pyc
+.venv/

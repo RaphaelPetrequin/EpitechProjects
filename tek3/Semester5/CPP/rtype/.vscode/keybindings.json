@@ -1,0 +1,26 @@
+[
+  {
+    "key": "ctrl+shift+alt+d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Build Project",
+    "when": "true"
+  },
+  {
+    "key": "ctrl+shift+alt+c",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Clean Project",
+    "when": "true"
+  },
+  {
+    "key": "ctrl+shift+alt+f",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Full Clean Project",
+    "when": "true"
+  },
+  {
+    "key": "ctrl+shift+alt+r",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Rebuild Project",
+    "when": "true"
+  }
+]

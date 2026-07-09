@@ -1,0 +1,87 @@
+namespace Shared_fbs;
+
+// Networking callback
+table CALLBACK { state: ubyte; }          // 1 = OK, O = KO
+
+// Enemy state
+table ENEMY_STATE
+{
+  id: int;
+  type: int;
+  x: int;
+  y: int;
+  frequency: float;
+  amplitude: float;
+  phase: float;
+  movement_type: int;
+}
+
+table POWER_UP
+{
+  type: int;
+  x: int;
+  y: int;
+}
+
+table TRI_POINT_ENEMY
+{
+  id: int;
+  type: int;
+  originx: int;
+  originy: int;
+  point1x: int;
+  point1y: int;
+  point2x: int;
+  point2y: int;
+}
+
+table GAME_SCORE
+{
+  score: int;
+}
+
+// Player all state
+table PLAYER_ALL_STATE
+{
+  up: ubyte;
+  down: ubyte;
+  left: ubyte;
+  right: ubyte;
+  shoot: ubyte;
+}
+
+// Player positions
+table PLAYER_POSITIONS
+{
+  player_id: int;
+  x: int;
+  y: int;
+}
+
+// Player movement actions (single events)
+table UP { state: ubyte; }
+table DOWN { state: ubyte; }
+table LEFT { state: ubyte; }
+table RIGHT { state: ubyte; }
+table SHOOT { state: ubyte; }
+
+// Player Scene
+table SCENE { scene_id : int; }
+
+// Union for all possible player events or states
+union PLAYER_PAYLOAD
+{
+  Shared_fbs.CALLBACK,
+  Shared_fbs.ENEMY_STATE,
+  Shared_fbs.TRI_POINT_ENEMY,
+  Shared_fbs.PLAYER_ALL_STATE,
+  Shared_fbs.PLAYER_POSITIONS,
+  Shared_fbs.UP,
+  Shared_fbs.DOWN,
+  Shared_fbs.LEFT,
+  Shared_fbs.RIGHT,
+  Shared_fbs.SHOOT,
+  Shared_fbs.SCENE,
+  Shared_fbs.GAME_SCORE,
+  Shared_fbs.POWER_UP,
+}

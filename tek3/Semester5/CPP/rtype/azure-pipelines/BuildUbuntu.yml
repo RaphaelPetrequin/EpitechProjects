@@ -1,0 +1,78 @@
+trigger:
+  branches:
+    include:
+    - dev
+stages:
+- stage: __default
+  jobs:
+  - job: CheckProjectCompilationAndTests
+    displayName: 'Check Project Compilation (Ubuntu)'
+    pool:
+      vmImage: 'ubuntu-latest'
+    container:
+      image: kaiwinta/r-type:latest
+    steps:
+    - task: 6d15af64-176c-496d-b583-fd2ae21d4df4@1
+      displayName: 'Checkout code'
+      inputs:
+        repository: self
+    - task: CmdLine@2
+      displayName: 'Set TERM variable'
+      inputs:
+        script: echo "##vso[task.setvariable variable=TERM]xterm"
+    - task: CmdLine@2
+      displayName: 'Mark repository as safe'
+      inputs:
+        script: |
+          git config --global --add safe.directory "$(System.DefaultWorkingDirectory)"
+    - task: CmdLine@2
+      displayName: 'Install raylib with vcpkg'
+      inputs:
+        script: |
+          ./scripts/install.sh
+    - task: CmdLine@2
+      displayName: 'Build project with CMake'
+      inputs:
+        script: |
+          cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=$(Build.SourcesDirectory)/../vcpkg/scripts/buildsystems/vcpkg.cmake
+          cmake --build build
+          echo "Build completed"
+          cp build/server/r-type_server .
+          cp build/client/r-type_client .
+          cp build/R-TypeGame/libr-type_game.so .
+          cp build/R-TypeGame/libr-type_game_server.so .
+          cp build/engine/libr-type_engine.so .
+          cp build/engine/libr-type_engine_server.so .
+          cp build/renderer/libr-type_renderer.so .
+          echo "Executables copied to root directory"
+    - task: CmdLine@2
+      displayName: 'Check Executable'
+      timeoutInMinutes: 2
+      inputs:
+        script: |
+          if [ -f r-type_server ] && [ -f r-type_client ] && [ -f libr-type_game.so ] && [ -f libr-type_game_server.so ] && [ -f libr-type_engine.so ] && [ -f libr-type_renderer.so ] && [ -f libr-type_engine_server.so ]; then
+            echo "Executables exists"
+          else
+            echo "Executables does not exist"
+            exit 1
+          fi
+
+    - task: CmdLine@2
+      displayName: 'Send build notification'
+      inputs:
+        script: |
+          #!/bin/bash
+          url="https://ntfy.sh/r-type"
+          message="Ubuntu build completed successfully"
+          curl -X POST -d "$message" "$url"
+      condition: succeeded()
+
+    - task: CmdLine@2
+      displayName: 'Send failure notification'
+      inputs:
+        script: |
+          #!/bin/bash
+          url="https://ntfy.sh/r-type"
+          message="Ubuntu build failed"
+          curl -X POST -d "$message" "$url"
+      condition: failed()

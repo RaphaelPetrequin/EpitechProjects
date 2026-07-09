@@ -1,0 +1,27 @@
+---
+- name: Create Jenkins deployment folder
+  file:
+    path: "{{ deploy_path }}/jenkins"
+    state: directory
+    mode: '0755'
+
+- name: Copy Jenkins configuration files
+  copy:
+    src: "{{ project_root }}/jenkins/"
+    dest: "{{ deploy_path }}/jenkins/"
+    owner: root
+    group: root
+    mode: '0755'
+  changed_when: false
+
+- name: Ensure .env file exists for Jenkins
+  copy:
+    src: "{{ project_root }}/jenkins/.env"
+    dest: "{{ deploy_path }}/jenkins/.env"
+    mode: '0644'
+  changed_when: false
+
+- name: Start Jenkins container via Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ deploy_path }}/jenkins"
+    state: present

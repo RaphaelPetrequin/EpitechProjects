@@ -1,0 +1,26 @@
+.stack-work/
+.stack
+*~
+glados
+glados-exe
+test/coverage
+
+// Haskell generated files
+*.lock
+*.cabal
+
+// Env files
+*.env
+*.docker/*.env
+
+// IDE files
+*.vscode/
+*.idea/
+*.iml
+
+// Test output
+*.out
+*.glados.out
+
+// Snapcraft login
+.snapcraft-login.json

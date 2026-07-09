@@ -1,0 +1,42 @@
+meta {
+  name: Bulk Post Partners
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BaseUrl}}/partners/bulk
+  body: json
+  auth: inherit
+}
+
+body:json {
+  [
+      {
+          "name": "European Innovation Council",
+          "legal_status": "Foundation",
+          "address": "56 Civic Avenue, 46768 Greece",
+          "email": "info@europeaninnovationcouncil.org",
+          "phone": "+33 208 414 480",
+          "created_at": "2019-10-11",
+          "description": "Focused on digital transformation and smart governance.",
+          "partnership_type": "Strategic",
+          "id": 1
+      },
+      {
+          "name": "TechCity Berlin",
+          "legal_status": "Consortium",
+          "address": "27 Public St., 77543 Germany",
+          "email": "info@techcityberlin.org",
+          "phone": "+41 410 169 684",
+          "created_at": "2015-06-13",
+          "description": "Focused on digital transformation and smart governance.",
+          "partnership_type": "Commercial",
+          "id": 2
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,165 @@
+>.< UwU Standard Library - Memory Module
+
+>.< Allocates memory and initializes all values to zero
+fun calloc int size -> pointew
+~ pointew ptr = mawwoc(size)
+~ int i = 0
+~ loop if i < size
+~   memwwite(ptr, i, 0)
+~   i += 1
+~ noloop
+~ push ptr
+nofun
+
+>.< Fills a memory region with a specific value
+fun memfill pointew ptr, int size, int value -> nothing
+~ int i = 0
+~ loop if i < size
+~   memwwite(ptr, i, value)
+~   i += 1
+~ noloop
+nofun
+
+>.< Copies memory from one region to another
+fun memcopy pointew src, pointew dest, int size -> nothing
+~ int i = 0
+~ loop if i < size
+~   int value = memwead(src, i)
+~   memwwite(dest, i, value)
+~   i += 1
+~ noloop
+nofun
+
+>.< Swaps two values in memory
+fun memswap pointew ptr, int idx1, int idx2 -> nothing
+~ int temp = memwead(ptr, idx1)
+~ memwwite(ptr, idx1, memwead(ptr, idx2))
+~ memwwite(ptr, idx2, temp)
+nofun
+
+>.< Finds a value in memory, returns index or -1 if not found
+fun memfind pointew ptr, int size, int value -> int
+~ int i = 0
+~ int result = 0 - 1
+~ loop if i < size
+~   if memwead(ptr, i) == value
+~     result = i
+~     i = size
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Counts occurrences of a value in memory
+fun memcount pointew ptr, int size, int value -> int
+~ int count = 0
+~ int i = 0
+~ loop if i < size
+~   if memwead(ptr, i) == value
+~     count += 1
+~   noif
+~   i += 1
+~ noloop
+~ push count
+nofun
+
+>.< Returns the sum of all values in a memory region
+fun memsum pointew ptr, int size -> int
+~ int sum = 0
+~ int i = 0
+~ loop if i < size
+~   sum += memwead(ptr, i)
+~   i += 1
+~ noloop
+~ push sum
+nofun
+
+>.< Returns the minimum value in a memory region
+fun memmin pointew ptr, int size -> int
+~ if size == 0
+~   push 0
+~ else
+~   int minimum = memwead(ptr, 0)
+~   int i = 1
+~   loop if i < size
+~     int val = memwead(ptr, i)
+~     if val < minimum
+~       minimum = val
+~     noif
+~     i += 1
+~   noloop
+~   push minimum
+~ noif
+nofun
+
+>.< Returns the maximum value in a memory region
+fun memmax pointew ptr, int size -> int
+~ if size == 0
+~   push 0
+~ else
+~   int maximum = memwead(ptr, 0)
+~   int i = 1
+~   loop if i < size
+~     int val = memwead(ptr, i)
+~     if val > maximum
+~       maximum = val
+~     noif
+~     i += 1
+~   noloop
+~   push maximum
+~ noif
+nofun
+
+>.< Reverses the values in a memory region
+fun memreverse pointew ptr, int size -> nothing
+~ int left = 0
+~ int right = size - 1
+~ loop if left < right
+~   memswap(ptr, left, right)
+~   left += 1
+~   right -= 1
+~ noloop
+nofun
+
+>.< Bubble sort for memory region (ascending)
+fun memsort pointew ptr, int size -> nothing
+~ int i = 0
+~ loop if i < size - 1
+~   int j = 0
+~   loop if j < size - i - 1
+~     if memwead(ptr, j) > memwead(ptr, j + 1)
+~       memswap(ptr, j, j + 1)
+~     noif
+~     j += 1
+~   noloop
+~   i += 1
+~ noloop
+nofun
+
+>.< Checks if a memory region is sorted (ascending)
+fun mem_is_sorted pointew ptr, int size -> bool
+~ int i = 0
+~ loop if i < size - 1
+~   if memwead(ptr, i) > memwead(ptr, i + 1)
+~     push false
+~   noif
+~   i += 1
+~ noloop
+~ push true
+nofun
+
+>.< Allocates a 2D array as a flat memory region (row-major order)
+fun malloc2d int rows, int cols -> pointew
+~ push mawwoc(rows * cols)
+nofun
+
+>.< Gets a value from a 2D array
+fun get2d pointew ptr, int cols, int row, int col -> int
+~ push memwead(ptr, row * cols + col)
+nofun
+
+>.< Sets a value in a 2D array
+fun set2d pointew ptr, int cols, int row, int col, int value -> nothing
+~ memwwite(ptr, row * cols + col, value)
+nofun

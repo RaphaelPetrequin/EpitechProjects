@@ -1,0 +1,38 @@
+trigger: none
+
+schedules:
+  - cron: "0 */12 * * *"
+    displayName: Run every 12 hours
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.11'
+      addToPath: true
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
+      python sync.py
+    displayName: 'Run Python script'
+    env:
+      JEB_API_TOKEN: $(JEB_API_TOKEN)
+      AZURE_API_TOKEN: $(AZURE_API_TOKEN)
+
+  - script: |
+      mkdir logs
+      mv pipeline_log.log investors_logs.log startups_logs.log partners_logs.log news_logs.log events_logs.log logs/
+    displayName: 'Display log file'
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: 'logs'
+      artifact: 'logs'
+      publishLocation: 'pipeline'

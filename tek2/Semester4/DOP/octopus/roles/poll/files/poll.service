@@ -1,0 +1,13 @@
+[Unit]
+Description=Poll Flask application
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/poll
+ExecStart=/opt/poll/venv/bin/python /opt/poll/poll/app.py
+EnvironmentFile=/etc/poll.env
+Restart=always
+User=polluser
+
+[Install]
+WantedBy=multi-user.target

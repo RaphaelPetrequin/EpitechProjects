@@ -1,0 +1,16 @@
+[[camera]]
+size = [900, 900]
+fov = 90
+position = [0, 0, 0]
+target = [0, 0, -1]
+ambient = Sky
+
+[[Obj]]
+material = Metal
+filename = scenes/obj/Knight.obj
+position = [0, 0, -4]
+color = [125, 125, 0]
+scale = 0.01
+blurr = 0.8
+
+[[end]]

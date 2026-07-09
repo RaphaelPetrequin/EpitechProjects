@@ -1,0 +1,20 @@
+>.< Function that display in ascending order all the the different composed 3 digit numbers
+fun myPrintComb nothing -> int
+~ loop a from 0 to 7
+  ~ loop b from 1 to 8
+    ~ loop c from 2 to 9
+      ~ if a < b && b < c
+        ~ show a
+        ~ show b
+        ~ show c
+        ~ if a != 7
+          ~ show ", "
+        ~ noif
+      ~ noif
+    ~ noloop
+  ~ noloop
+~ noloop
+~ push 0
+nofun
+
+~ myPrintComb()

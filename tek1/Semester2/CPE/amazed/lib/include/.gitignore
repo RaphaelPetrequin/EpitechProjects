@@ -1,0 +1,7 @@
+*.o
+*.a
+a.out
+*.c~
+*.sh~
+#*#
+coding-style-report.log

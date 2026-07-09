@@ -1,0 +1,210 @@
+>.< UwU Standard Library - List Module
+
+>.< Returns the length of a list
+fun list_len list int lst -> int
+~ push len(lst)
+nofun
+
+>.< Checks if a list is empty
+fun list_is_empty list int lst -> bool
+~ push len(lst) == 0
+nofun
+
+>.< Gets the first element of a list
+fun list_head list int lst -> int
+~ push lst[0]
+nofun
+
+>.< Gets the last element of a list
+fun list_last list int lst -> int
+~ push lst[len(lst) - 1]
+nofun
+
+>.< Finds the index of an element in a list, returns -1 if not found
+fun list_index_of list int lst, int value -> int
+~ int i = 0
+~ int length = len(lst)
+~ loop if i < length
+~   if lst[i] == value
+~     push i
+~     stop
+~   noif
+~   i += 1
+~ noloop
+~ push 0 - 1
+nofun
+
+>.< Checks if a list contains an element
+fun list_contains list int lst, int value -> bool
+~ push list_index_of(lst, value) >= 0
+nofun
+
+>.< Returns the sum of all elements in a list
+fun list_sum list int lst -> int
+~ int sum = 0
+~ int i = 0
+~ int length = len(lst)
+~ loop if i < length
+~   sum += lst[i]
+~   i += 1
+~ noloop
+~ push sum
+nofun
+
+>.< Returns the product of all elements in a list
+fun list_product list int lst -> int
+~ int product = 1
+~ int i = 0
+~ int length = len(lst)
+~ loop if i < length
+~   product = product * lst[i]
+~   i += 1
+~ noloop
+~ push product
+nofun
+
+>.< Returns the minimum element in a list
+fun list_min list int lst -> int
+~ int length = len(lst)
+~ if length == 0
+~   push 0
+~ else
+~   int minimum = lst[0]
+~   int i = 1
+~   loop if i < length
+~     if lst[i] < minimum
+~       minimum = lst[i]
+~     noif
+~     i += 1
+~   noloop
+~   push minimum
+~ noif
+nofun
+
+>.< Returns the maximum element in a list
+fun list_max list int lst -> int
+~ int length = len(lst)
+~ if length == 0
+~   push 0
+~ else
+~   int maximum = lst[0]
+~   int i = 1
+~   loop if i < length
+~     if lst[i] > maximum
+~       maximum = lst[i]
+~     noif
+~     i += 1
+~   noloop
+~   push maximum
+~ noif
+nofun
+
+>.< Returns the average of all elements in a list
+fun list_average list int lst -> int
+~ int length = len(lst)
+~ if length == 0
+~   push 0
+~ else
+~   push list_sum(lst) / length
+~ noif
+nofun
+
+>.< Counts occurrences of a value in a list
+fun list_count list int lst, int value -> int
+~ int count = 0
+~ int i = 0
+~ int length = len(lst)
+~ loop if i < length
+~   if lst[i] == value
+~     count += 1
+~   noif
+~   i += 1
+~ noloop
+~ push count
+nofun
+
+>.< Creates a range list from start to end (inclusive)
+fun list_range int start, int end -> list int
+~ list int result = []
+~ loop i from start to end
+~   result = result + [i]
+~ noloop
+~ push result
+nofun
+
+>.< Reverses a list of integers
+fun list_reverse list int lst -> list int
+~ list int result = []
+~ int i = len(lst) - 1
+~ loop if i >= 0
+~   result = result + [lst[i]]
+~   i -= 1
+~ noloop
+~ push result
+nofun
+
+>.< Takes the first n elements from a list
+fun list_take list int lst, int n -> list int
+~ list int result = []
+~ int length = len(lst)
+~ int count = n
+~ if count > length
+~   count = length
+~ noif
+~ int i = 0
+~ loop if i < count
+~   result = result + [lst[i]]
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Drops the first n elements from a list
+fun list_drop list int lst, int n -> list int
+~ list int result = []
+~ int length = len(lst)
+~ int i = n
+~ loop if i < length
+~   result = result + [lst[i]]
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Gets a slice of a list from start to end (exclusive)
+fun list_slice list int lst, int start, int end -> list int
+~ list int result = []
+~ int length = len(lst)
+~ int s = start
+~ int e = end
+~ if s < 0
+~   s = 0
+~ noif
+~ if e > length
+~   e = length
+~ noif
+~ int i = s
+~ loop if i < e
+~   result = result + [lst[i]]
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Checks if all elements in a list are equal
+fun list_all_equal list int lst -> bool
+~ int length = len(lst)
+~ if length <= 1
+~   push true
+~ else
+~   int first = lst[0]
+~   int i = 1
+~   loop if i < length
+~     if lst[i] != first
+~       push false
+~     noif
+~     i += 1
+~   noloop
+~   push true
+~ noif
+nofun

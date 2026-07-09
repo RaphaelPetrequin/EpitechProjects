@@ -1,0 +1,7 @@
+# Dockerfile.base for Python
+FROM python:3.12
+
+WORKDIR /app
+
+# Install dependencies (later from requirements.txt)
+CMD ["bash"]

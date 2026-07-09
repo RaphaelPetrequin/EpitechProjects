@@ -1,0 +1,65 @@
+[[camera]]
+size = [1920, 1080]
+fov = 90
+position = [0.5, 0, 0]
+target = [-0.2, 0, -1]
+
+[[Plane]]
+material = Metal
+position = [0, 0, -4.5]
+normal = [0, 0, 1]
+color = [25, 255, 25]
+
+[[Plane]]
+material = Metal
+position = [0, 0, 0.5]
+normal = [0, 0, -1]
+color = [206, 53, 150]
+
+[[Plane]]
+material = Lambertian
+position = [0, -1.5, 0]
+normal = [0, 1, 0]
+color = [204, 204, 204]
+
+[[Plane]]
+material = Lambertian
+position = [0, 1.5, 0]
+normal = [0, -1, 0]
+color = [25, 255, 25]
+
+[[Plane]]
+material = Metal
+position = [-1.5, 0, 0]
+normal = [1, 0, 0]
+color = [255, 25, 25]
+
+[[Plane]]
+material = Metal
+position = [1.5, 0, 0]
+normal = [-1, 0, 0]
+color = [25, 25, 255]
+
+[[Cube]]
+material = Light
+position = [0, -1.95, -3.0]
+size = 1.0
+color = [255, 255, 255]
+emission = 5
+
+[[Cube]]
+material = Light
+position = [0, 1.95, -3.0]
+size = 1.0
+color = [255, 255, 255]
+emission = 5
+
+[[Obj]]
+material = Metal
+filename = scenes/obj/Moai.obj
+position = [0, -1.5, -3]
+color = [230, 230, 210]
+scale = 0.03
+blurr = 1
+
+[[end]]

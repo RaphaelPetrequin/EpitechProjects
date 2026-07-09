@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "GitDinApiTests",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

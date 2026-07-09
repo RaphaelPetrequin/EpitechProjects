@@ -1,0 +1,33 @@
+{
+    "header": {
+        "title": "Syntaxe",
+        "author": "Fornes Leo",
+        "date": "2024-01-01"
+    },
+    "body": [
+        {
+            "codeblock": {
+                "section": {
+                    "title": "header 1",
+                    "content": [
+                        "This is a basic paragraph with text.",
+                        "This is a paragraph with ",
+                        { 
+                            "bold": "bold" 
+                        },
+                        ", ",
+                        { 
+                            "italic": "italic" 
+                        },
+                        " and ",
+                        { 
+                            "code": "code" 
+                        },
+                        " text."
+                    ]
+                }
+            }
+        }
+    ]
+}
+    

@@ -1,0 +1,190 @@
+>.< UwU Memory Leak Detection Tests
+>.< This file contains various memory leak scenarios for testing UwUgrind
+
+fun test_header string name -> nothing
+~ show "\n"
+~ show "===== "
+~ show name
+~ show " =====\n"
+nofun
+
+>.< =====================
+>.< TEST 1: Single Memory Leak
+>.< Expected: 1 block leaked, 10 bytes
+>.< =====================
+fun test_single_leak nothing -> nothing
+~ test_header("Single Memory Leak Test")
+~ show "Allocating 10 bytes and NOT freeing...\n"
+~ pointew leaked = mawwoc(10)
+~ memwwite(leaked, 0, 42)
+~ show "Value written: "
+~ show memwead(leaked, 0)
+~ show "\n"
+~ show "Exiting without free - LEAK!\n"
+>.< NOT FREED - This is intentional!
+nofun
+
+>.< =====================
+>.< TEST 2: Multiple Memory Leaks
+>.< Expected: 3 blocks leaked
+>.< =====================
+fun test_multiple_leaks nothing -> nothing
+~ test_header("Multiple Memory Leaks Test")
+~ show "Allocating 3 blocks and NOT freeing any...\n"
+~ pointew p1 = mawwoc(100)
+~ pointew p2 = mawwoc(200)
+~ pointew p3 = mawwoc(300)
+~ memwwite(p1, 0, 1)
+~ memwwite(p2, 0, 2)
+~ memwwite(p3, 0, 3)
+~ show "Total bytes leaked: 600\n"
+>.< None freed - all leak!
+nofun
+
+>.< =====================
+>.< TEST 3: Partial Memory Free
+>.< Expected: 1 block leaked (middle one)
+>.< =====================
+fun test_partial_free nothing -> nothing
+~ test_header("Partial Memory Free Test")
+~ show "Allocating 3 blocks, freeing only first and last...\n"
+~ pointew p1 = mawwoc(50)
+~ pointew p2 = mawwoc(100)
+~ pointew p3 = mawwoc(50)
+~ memwwite(p1, 0, 1)
+~ memwwite(p2, 0, 2)
+~ memwwite(p3, 0, 3)
+~ fwee(p1)
+~ show "Freed p1\n"
+>.< p2 NOT FREED - LEAK!
+~ fwee(p3)
+~ show "Freed p3\n"
+~ show "p2 (100 bytes) is leaked!\n"
+nofun
+
+>.< =====================
+>.< TEST 4: No Memory Leaks
+>.< Expected: 0 blocks leaked
+>.< =====================
+fun test_no_leaks nothing -> nothing
+~ test_header("No Memory Leaks Test")
+~ show "Allocating and properly freeing all memory...\n"
+~ pointew p1 = mawwoc(100)
+~ pointew p2 = mawwoc(200)
+~ pointew p3 = mawwoc(300)
+~ memwwite(p1, 0, 10)
+~ memwwite(p2, 0, 20)
+~ memwwite(p3, 0, 30)
+~ show "Sum of first values: "
+~ show memwead(p1, 0) + memwead(p2, 0) + memwead(p3, 0)
+~ show "\n"
+~ fwee(p1)
+~ fwee(p2)
+~ fwee(p3)
+~ show "All memory freed properly!\n"
+nofun
+
+>.< =====================
+>.< TEST 5: Large Allocation Leak
+>.< Expected: 1 block leaked, 10000 bytes
+>.< =====================
+fun test_large_leak nothing -> nothing
+~ test_header("Large Allocation Leak Test")
+~ show "Allocating 10000 bytes...\n"
+~ pointew large = mawwoc(10000)
+~ int i = 0
+~ loop if i < 100
+~   memwwite(large, i, i)
+~   i += 1
+~ noloop
+~ show "Wrote 100 values\n"
+~ show "NOT freeing large allocation - LEAK!\n"
+>.< NOT FREED
+nofun
+
+>.< =====================
+>.< TEST 6: Loop Allocation Leak
+>.< Expected: 5 blocks leaked
+>.< =====================
+fun test_loop_leak nothing -> nothing
+~ test_header("Loop Allocation Leak Test")
+~ show "Allocating in loop without freeing...\n"
+~ int i = 0
+~ loop if i < 5
+~   pointew temp = mawwoc(50)
+~   memwwite(temp, 0, i)
+~   show "Allocated block "
+~   show i
+~   show " (50 bytes each)\n"
+~   i += 1
+~ noloop
+~ show "All 5 blocks (250 bytes total) are leaked!\n"
+nofun
+
+>.< =====================
+>.< TEST 7: Interleaved Alloc/Free
+>.< Expected: 0 leaks
+>.< =====================
+fun test_interleaved nothing -> nothing
+~ test_header("Interleaved Alloc/Free Test")
+~ show "Pattern: alloc, free, alloc, free...\n"
+~ pointew p1 = mawwoc(100)
+~ fwee(p1)
+~ show "Block 1: allocated and freed\n"
+~ pointew p2 = mawwoc(100)
+~ fwee(p2)
+~ show "Block 2: allocated and freed\n"
+~ pointew p3 = mawwoc(100)
+~ fwee(p3)
+~ show "Block 3: allocated and freed\n"
+~ show "No leaks!\n"
+nofun
+
+>.< =====================
+>.< TEST 8: Out-of-order Free
+>.< Expected: 0 leaks
+>.< =====================
+fun test_reverse_free nothing -> nothing
+~ test_header("Reverse Order Free Test")
+~ show "Allocating 3 blocks...\n"
+~ pointew p1 = mawwoc(100)
+~ pointew p2 = mawwoc(200)
+~ pointew p3 = mawwoc(300)
+~ show "Freeing in reverse order...\n"
+~ fwee(p3)
+~ fwee(p2)
+~ fwee(p1)
+~ show "All freed in reverse order - no leaks!\n"
+nofun
+
+>.< =====================
+>.< MAIN: Run All Leak Tests
+>.< =====================
+fun main nothing -> int
+~ show "========================================\n"
+~ show "    UwU Memory Leak Detection Tests    \n"
+~ show "========================================\n"
+~ show "Run with UwUgrind to detect leaks!\n"
+
+>.< Uncomment the test you want to run:
+
+>.< Tests that SHOULD show leaks:
+~ test_single_leak()
+>.< ~ test_multiple_leaks()
+>.< ~ test_partial_free()
+>.< ~ test_large_leak()
+>.< ~ test_loop_leak()
+
+>.< Tests that should show NO leaks:
+>.< ~ test_no_leaks()
+>.< ~ test_interleaved()
+>.< ~ test_reverse_free()
+
+~ show "\n========================================\n"
+~ show "    Memory Leak Tests Completed        \n"
+~ show "========================================\n"
+~ push 0
+nofun
+
+>.< Run main
+~ main()

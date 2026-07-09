@@ -1,0 +1,179 @@
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - ReleaseNotes/release.json
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+- job: PublishArtifact
+  displayName: 'Publish glados Executable Artifact'
+  container:
+    image: 'kaiwinta/glados:latest'
+  steps:
+    - checkout: self
+      fetchDepth: 0
+      persistCredentials: true
+
+    - task: Cache@2
+      displayName: Cache Stack
+      inputs:
+        key: 'stack | "$(Agent.OS)" | $(Build.SourcesDirectory)/stack.yaml'
+        path: $(Build.SourcesDirectory)/.stack
+        restoreKeys: |
+          stack | "$(Agent.OS)"
+
+    - script: |
+        VERSION=$(jq -r '.version' ReleaseNotes/release.json)
+        NAME=$(jq -r '.name' ReleaseNotes/release.json)
+        DESCRIPTION=$(jq -r '.description' ReleaseNotes/release.json)
+
+        echo "Release version: $VERSION"
+        echo "Release name: $NAME"
+        echo "Release description: $DESCRIPTION"
+        echo "##vso[task.setvariable variable=ReleaseVersion]$VERSION"
+        echo "##vso[task.setvariable variable=ReleaseName]$NAME"
+        echo "##vso[task.setvariable variable=ReleaseDescription]$DESCRIPTION"
+      displayName: 'Extract release information from ReleaseNotes/release.json'
+
+    - script: |
+        if [ -z "$(ReleaseName)" ] || [ -z "$(ReleaseVersion)" ] || [ -z "$(ReleaseDescription)" ]; then
+          echo "Missing ReleaseName or ReleaseVersion or ReleaseDescription"
+          exit 1
+        fi
+      displayName: 'Validate release metadata'
+
+    - script: |
+        echo "Release Name: $(ReleaseName)"
+        echo "Release Version: $(ReleaseVersion)"
+        echo "Release Description: $(ReleaseDescription)"
+      displayName: 'Display release metadata'
+
+    - script: |
+        git config --global user.email "AzureAutoPublish@epitech.eu"
+        git config --global user.name "Azure Auto Publish"
+        git remote set-url origin https://$(GIT_AUTH_TOKEN)@dev.azure.com/titouanpradoura/_git/GLaDOS
+        git fetch origin --prune
+        git checkout -B master origin/master
+        git checkout -b release/$(ReleaseName).$(ReleaseVersion)
+        git push origin release/$(ReleaseName).$(ReleaseVersion)
+      displayName: 'Publishing all the source code on a specific release branch'
+      env:
+        GIT_AUTH_TOKEN: $(GIT_AUTH_TOKEN)
+      timeoutInMinutes: 5
+
+    - script: |
+        make copy_bins
+      displayName: 'Build glados executable'
+
+    - script: |
+        mkdir -p artifacts
+        zip -r artifacts/source.zip . \
+          -x "*.stack/*" \
+          -x ".stack/*" \
+          -x ".stack-work/*" \
+          -x ".git/*"
+      displayName: 'Zip source code'
+
+    - script: |
+        mkdir -p bin
+        cp glados-exe bin/
+      displayName: 'Prepare bin directory'
+
+    - task: PublishPipelineArtifact@1
+      inputs:
+        targetPath: 'bin'
+        artifact: 'glados-bin'
+        publishLocation: 'pipeline'
+      displayName: 'Publish glados executable as pipeline artifact'
+
+    - script: |
+        mkdir -p upload
+        cp -r bin upload/
+        cp -r artifacts upload/
+      displayName: 'Prepare combined artifact folder'
+
+    - task: UniversalPackages@0
+      inputs:
+        command: publish
+        publishDirectory: upload
+        feedsToUsePublish: internal
+        vstsFeedPublish: '242da022-ca16-4467-a156-68164c9e53e6/f4a37bac-d54a-4ee9-affe-fd3fb920f83b'
+        vstsFeedPackagePublish: glados
+        packagePublishDescription: '$(ReleaseDescription)'
+        versionPublish: '$(ReleaseVersion)'
+      env:
+        ReleaseVersion: $(ReleaseVersion)
+
+- job: PublishToSnapcraft
+  displayName: 'Publish glados to Snapcraft'
+  dependsOn: PublishArtifact
+  condition: succeeded()
+  pool:
+    vmImage: 'ubuntu-latest'
+
+  steps:
+    - checkout: self
+      fetchDepth: 0
+
+    - task: DownloadSecureFile@1
+      name: snapcraftLogin
+      inputs:
+        secureFile: snapcraft-login.json
+
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        artifact: 'glados-bin'
+        targetPath: 'artifact-bin'
+
+    - script: |
+        mkdir -p $(Build.SourcesDirectory)/bin
+        cp -v artifact-bin/glados-exe $(Build.SourcesDirectory)/bin/glados-uwu-exe
+        chmod +x $(Build.SourcesDirectory)/bin/glados-uwu-exe
+      displayName: "Move binary into repo folder"
+    
+    - script: |
+        sudo apt update
+        sudo apt install -y snapd build-essential squashfs-tools git jq
+        sudo snap install snapcraft --classic
+      displayName: "Install Snapcraft and dependencies"
+
+    - script: |
+        mkdir -p ~/.config/snapcraft
+        cp $(snapcraftLogin.secureFilePath) ~/.config/snapcraft/credentials
+        chmod 600 ~/.config/snapcraft/credentials
+      displayName: "Prepare Snapcraft credentials"
+
+    - script: |
+        VERSION=$(jq -r '.version' ReleaseNotes/release.json)
+        sed -i "s/^version: .*/version: '$VERSION'/" snap/snapcraft.yaml
+      displayName: "Update snapcraft.yaml version"
+    
+    - script: |
+        sudo systemctl enable snapd
+        sudo systemctl start snapd
+
+        # Wait until snapd is fully responsive
+        until snap version; do
+          echo "Waiting for snapd..."
+          sleep 2
+        done
+
+        sudo snap install core22
+      displayName: "Initialize snapd and install core22"
+
+
+    - script: |
+        export SNAPCRAFT_BUILD_ENVIRONMENT=host
+        snapcraft pack
+      displayName: "Build Snapcraft package (host mode, no LXD)"
+
+    - script: |
+        export SNAPCRAFT_STORE_CREDENTIALS="$(cat ~/.config/snapcraft/credentials)"
+        snapcraft upload *.snap --release=stable
+      displayName: "Upload Snap to Snap Store"
+

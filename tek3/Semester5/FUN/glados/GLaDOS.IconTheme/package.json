@@ -1,0 +1,33 @@
+{
+  "name": "uwu-icon-theme",
+  "displayName": "Icon Theme UwU",
+  "publisher": "kaiwinta",
+  "icon": "cat.png",
+  "galleryBanner": {
+    "color": "#FF66B3",
+    "theme": "light"
+  },
+  "version": "1.0.7",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "keywords": [
+		"icons",
+		"theme",
+		"material",
+		"icon-theme",
+		"customization"
+	],
+  "extensionDependencies": [
+    "PKief.material-icon-theme"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "uwu-icon-theme",
+        "label": "Icon Theme UwU",
+        "path": "./uwu-theme.json"
+      }
+    ]
+  }
+}

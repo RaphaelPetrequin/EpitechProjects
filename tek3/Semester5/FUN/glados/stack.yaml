@@ -1,0 +1,14 @@
+resolver: lts-23.3
+
+packages:
+- .
+
+allow-newer: true
+allow-newer-deps:
+  - directory
+  - file-io
+  - process
+  - unix
+  - ghc-lib-parser
+
+local-bin-path: .

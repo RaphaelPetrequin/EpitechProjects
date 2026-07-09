@@ -1,0 +1,11 @@
+.stack-work/
+*~
+imageCompressor
+imageCompressor.cabal
+coding-style-reports.log
+coverage
+roksolid.jpeg
+*.txt
+littleimage.png
+convertImg
+image.myoutput

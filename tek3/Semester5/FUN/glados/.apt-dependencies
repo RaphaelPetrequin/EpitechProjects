@@ -1,0 +1,15 @@
+build-essential
+zlib1g-dev
+libtinfo5
+curl
+git
+chezscheme
+libyaml-dev
+libffi-dev
+libgmp-dev
+libtinfo6
+libncurses-dev
+jq
+libicu-dev
+zip
+python3-pip

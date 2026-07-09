@@ -1,0 +1,68 @@
+- name: Install Node.js and npm
+  apt:
+    name:
+      - nodejs
+      - npm
+    state: present
+
+- name: Create result user
+  user:
+    name: resultuser
+    shell: /bin/bash
+    create_home: yes
+
+- name: Ensure /opt/result directory exists
+  file:
+    path: /opt/result
+    state: directory
+    owner: resultuser
+    group: resultuser
+    mode: '0755'
+
+- name: Upload result service code
+  unarchive:
+    src: result.tar
+    dest: /opt/result
+    remote_src: no
+    owner: resultuser
+    group: resultuser
+
+- name: Check if package.json exists
+  stat:
+    path: /opt/result/result/package.json
+  register: result_package_json
+
+- name: Install result app dependencies
+  shell: npm install --production
+  args:
+    chdir: /opt/result/result
+    creates: /opt/result/result/node_modules
+  environment:
+    NODE_ENV: production
+  become: yes
+
+- name: Upload environment file
+  copy:
+    dest: /etc/result.env
+    content: |
+      POSTGRES_HOST={{ hostvars['postgres_vm']['ansible_host'] }}
+      POSTGRES_USER=paul
+      POSTGRES_PASSWORD={{ postgres_user_password }}
+      POSTGRES_DB=paul
+      POSTGRES_PORT=5432
+    mode: "0600"
+    owner: resultuser
+    group: resultuser
+
+- name: Copy systemd result service
+  copy:
+    src: result.service
+    dest: /etc/systemd/system/result.service
+    mode: '0644'
+
+- name: Enable and start result service
+  systemd:
+    name: result
+    enabled: yes
+    state: restarted
+    daemon_reload: yes

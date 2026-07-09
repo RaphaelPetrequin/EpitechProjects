@@ -1,0 +1,23 @@
+# Dockerfile.base for Befunge
+FROM debian:stable-slim
+
+WORKDIR /tmp
+
+# install build dependencies
+RUN apt-get update && apt-get install -y build-essential wget
+
+# download and build Befunge-93 reference implementation
+RUN wget https://codeberg.org/catseye/Befunge-93/archive/rel_2_25.tar.gz \
+    && tar xzf rel_2_25.tar.gz \
+    && cd $(tar tzf rel_2_25.tar.gz | head -1 | cut -f1 -d"/") \
+    && make \
+    && install -Dm755 bin/bef /usr/local/bin/bef \
+    && install -Dm755 bin/bef2c /usr/local/bin/bef2c
+
+# cleanup
+RUN rm -rf /tmp/* \
+    && apt-get purge -y build-essential wget \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app

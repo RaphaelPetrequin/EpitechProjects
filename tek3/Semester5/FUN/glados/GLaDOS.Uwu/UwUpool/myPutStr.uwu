@@ -1,0 +1,9 @@
+>.< Function that prints every char of a string one by one
+fun myPutStr string s -> int
+~ loop each letter in s
+  ~ show letter
+~ noloop
+~ push 0
+nofun
+
+~ myPutStr("Hello")

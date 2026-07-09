@@ -1,0 +1,38 @@
+- name: Install Redis
+  apt:
+    name: redis-server
+    state: present
+    update_cache: yes
+
+- name: Configure Redis to bind to any address
+  lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: '^# bind '
+    line: 'bind 0.0.0.0'
+    state: present
+
+- name: Disable Redis protected mode
+  lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: '^protected-mode'
+    line: 'protected-mode no'
+    state: present
+
+- name: Ensure Redis has sufficient memory allocation
+  lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: '^# maxmemory'
+    line: 'maxmemory 512mb'
+
+# - name: Configure Redis to require a password (optional for security)
+#   lineinfile:
+#     path: /etc/redis/redis.conf
+#     regexp: '^# requirepass'
+#     line: 'requirepass {{ redis_password }}'
+
+- name: Start and enable Redis
+  systemd:
+    name: redis-server
+    enabled: yes
+    state: started
+    daemon_reload: yes

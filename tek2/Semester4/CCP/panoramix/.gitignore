@@ -1,0 +1,6 @@
+.vscode/
+a.out
+panoramix
+*.o
+coding-style-reports.log
+build

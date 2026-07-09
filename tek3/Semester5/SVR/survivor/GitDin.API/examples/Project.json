@@ -1,0 +1,43 @@
+  {
+    "name": "Pretty game",
+    "description": "This is a description of an ended project, where jeb incubator was truly useful and allowed a small team to create their dream job now on Steam",
+    "contacts": {
+      "mail": "example@mail.com",
+      "message": "@username_message",
+      "insta": "@username_insta"
+    },
+    "links": "https://steam.com/1,https://steam.com/2,https://steam.com/3",
+    "category": "Game Development",
+    "startup": {
+        "name": "Startup One",
+        "image": "https://example.com/Startup1.jpg",
+        "description": "A groundbreaking startup focused on innovative game development.",
+        "project_done": 4,
+        "founders": [
+            {
+                "name": "Founder One",
+                "image": "https://example.com/Founder1.jpg"
+            },
+            {
+                "name": "Founder Two",
+                "image": "https://example.com/Founder2.jpg"
+            }
+        ]
+    },
+    "investors": [
+      {
+        "name": "Investor One",
+        "image": "https://example.com/investor1.jpg",
+        "amount": 1000
+      },
+      {
+        "name": "Investor Two",
+        "image": "https://example.com/investor2.jpg",
+        "amount": 2000
+      }
+    ],
+    "needs": "",
+    "progress": "Done",
+    "needed_money": 19291,
+    "founded_money": 19291
+  }

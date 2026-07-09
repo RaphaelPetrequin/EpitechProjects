@@ -1,0 +1,36 @@
+include "shared.fbs";
+
+namespace Client_fbs;
+
+// Client connect/disconnect
+table WAITING_CONNECTION { state: ubyte; }
+table DISCONNECTION { state: ubyte; }
+
+// Generic payload for client messages
+union CLIENT_PAYLOAD
+{
+  Client_fbs.WAITING_CONNECTION,
+  Client_fbs.DISCONNECTION,
+  Shared_fbs.CALLBACK,
+  Shared_fbs.ENEMY_STATE,
+  Shared_fbs.TRI_POINT_ENEMY,
+  Shared_fbs.PLAYER_ALL_STATE,
+  Shared_fbs.PLAYER_POSITIONS,
+  Shared_fbs.UP,
+  Shared_fbs.DOWN,
+  Shared_fbs.LEFT,
+  Shared_fbs.RIGHT,
+  Shared_fbs.SHOOT,
+  Shared_fbs.SCENE,
+  Shared_fbs.GAME_SCORE,
+  Shared_fbs.POWER_UP,
+}
+
+// Outer message with client id
+table Message
+{
+  id: uint;
+  payload: CLIENT_PAYLOAD;
+}
+
+root_type Message;

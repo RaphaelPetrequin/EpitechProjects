@@ -1,0 +1,28 @@
+meta {
+  name: Post Message
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BaseUrl}}/messages
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "sender_id":2,
+    "content":"Godd idead, Keep it up",
+    "stars": 5,
+    "startup_id":1
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

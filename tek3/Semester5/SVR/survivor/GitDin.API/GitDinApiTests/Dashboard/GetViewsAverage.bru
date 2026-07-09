@@ -1,0 +1,27 @@
+meta {
+  name: GetViewsAverage
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BaseUrl}}/dashboard/views/3/average
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  : 
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

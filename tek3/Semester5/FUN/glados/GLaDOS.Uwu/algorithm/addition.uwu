@@ -1,0 +1,16 @@
+>.< Basic addition function
+fun addition int a, int b -> int
+~ int res = a + b
+~ push res
+nofun
+
+>.< Main program to use the addition function
+fun main nothing -> int
+~ int x = 5
+~ int y = 10
+~ int result = addition (x, y)
+~ show result
+~ push 0
+nofun
+
+~ main()

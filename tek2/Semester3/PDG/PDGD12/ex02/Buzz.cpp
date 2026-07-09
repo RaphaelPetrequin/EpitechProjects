@@ -1,0 +1,12 @@
+/*
+** EPITECH PROJECT, 2025
+** B-PDG-300-STG-3-1-PDGD12-raphael.petrequin
+** File description:
+** Buzz.cpp
+*/
+
+#include "Buzz.hpp"
+
+Buzz::Buzz(const std::string &name, const std::string &filename)
+    : Toy(BUZZ, name, filename.empty() ? "buzz.txt" : filename)
+{}

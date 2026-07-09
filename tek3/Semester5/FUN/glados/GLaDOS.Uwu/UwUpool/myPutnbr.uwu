@@ -1,0 +1,9 @@
+>.< Function that print a number
+fun myPutnbr int n -> int
+~ show n
+~ push 0
+nofun
+
+~ myPutnbr(42)
+~ myPutnbr(-42)
+~ myPutnbr(0)

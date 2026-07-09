@@ -1,0 +1,10 @@
+*.txt
+.vscode
+a.out
+code_d10.cpp
+test*
+TestFruit.hpp
+
+# to ignore ?
+IFruitMixer.hpp
+Hack.hpp

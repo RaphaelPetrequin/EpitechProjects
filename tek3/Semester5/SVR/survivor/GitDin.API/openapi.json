@@ -1,0 +1,351 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GitDinApi",
+    "version": "1.0.0",
+    "description": "API for managing startups, investors, users, partners, news, events, and dashboard reports."
+  },
+  "servers": [
+    {
+      "url": "https://gitdinapi-gzgweedxcghxbva3.francecentral-01.azurewebsites.net/api",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/dashboard/recap": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "summary": "Get PDF recap of the dashboard",
+        "operationId": "Api_Dashboard_GetPdfRecap",
+        "responses": {
+          "200": {
+            "description": "PDF recap generated successfully",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dashboard/views/{amount}": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "summary": "Get dashboard views",
+        "operationId": "Api_Dashboard_GetViews",
+        "parameters": [
+          {
+            "name": "amount",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Number of views",
+            "content": { "application/json": { "schema": { "type": "integer" } } }
+          }
+        }
+      }
+    },
+    "/swagger-ui/{file}": {
+      "get": {
+        "tags": [
+          "Documentation"
+        ],
+        "summary": "Serve Swagger UI files",
+        "operationId": "Api_Doc_swagger-uiFunction",
+        "parameters": [
+          {
+            "name": "file",
+            "in": "path",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Swagger UI file content" } }
+      }
+    },
+    "/events": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Get all events",
+        "operationId": "Api_Events_GetAll",
+        "responses": {
+          "200": {
+            "description": "List of events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Event" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Add multiple new events",
+        "operationId": "Api_Post_Bulk_NewEvent",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Event" } }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Events created successfully" } }
+      }
+    },
+    "/investors": {
+      "get": {
+        "tags": [
+          "Investors"
+        ],
+        "summary": "Get all investors",
+        "operationId": "Api_Investors_List",
+        "responses": {
+          "200": {
+            "description": "List of investors",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Investor" } }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Investors"
+        ],
+        "summary": "Add multiple new investors",
+        "operationId": "Api_Post_Bulk_NewInvestors",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Investor" } }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Investors created successfully" } }
+      }
+    },
+    "/startups/{startup_status}": {
+      "get": {
+        "tags": [
+          "Startups"
+        ],
+        "summary": "Get startups by status",
+        "operationId": "Api_Startups_GetList",
+        "parameters": [
+          {
+            "name": "startup_status",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of startups",
+            "content": {
+              "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Startup" } } }
+            }
+          }
+        }
+      }
+    },
+    "/users/amount": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get total user count",
+        "operationId": "Api_Users_GetUserAmount",
+        "responses": { "200": { "description": "User count", "content": { "application/json": { "schema": { "type": "integer" } } } } }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login a user",
+        "operationId": "Api_Login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/User" } }
+          }
+        },
+        "responses": { "200": { "description": "Login successful" } }
+      }
+    },
+    "/news": {
+      "get": {
+        "tags": [
+          "News"
+        ],
+        "summary": "Get all news",
+        "operationId": "Api_News_GetAll",
+        "responses": {
+          "200": {
+            "description": "List of news items",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/News" } } } }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "News"
+        ],
+        "summary": "Add multiple news",
+        "operationId": "Api_Post_Bulk_NewNews",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/News" } } } }
+        },
+        "responses": { "201": { "description": "News created successfully" } }
+      }
+    },
+    "/partners": {
+      "get": {
+        "tags": [
+          "Partners"
+        ],
+        "summary": "Get all partners",
+        "operationId": "Api_Partners_GetAll",
+        "responses": {
+          "200": { "description": "List of partners", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Partner" } } } } }
+        }
+      },
+      "post": {
+        "tags": [
+          "Partners"
+        ],
+        "summary": "Add multiple partners",
+        "operationId": "Api_Post_Bulk_NewPartners",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Partner" } } } } },
+        "responses": { "201": { "description": "Partners created successfully" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Startup": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "legal_status": { "type": "string" },
+          "address": { "type": "string" },
+          "email": { "type": "string" },
+          "phone": { "type": "string" },
+          "created_at": { "type": "string", "format": "date" },
+          "description": { "type": "string" },
+          "website_url": { "type": "string" },
+          "social_media_url": { "type": "string" },
+          "project_status": { "type": "string" },
+          "needs": { "type": "string" },
+          "sector": { "type": "string" },
+          "maturity": { "type": "string" },
+          "founders": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Founder" }
+          }
+        }
+      },
+      "Founder": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "startup_id": { "type": "integer" }
+        }
+      },
+      "Investor": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "legal_status": { "type": "string" },
+          "address": { "type": "string" },
+          "email": { "type": "string" },
+          "phone": { "type": "string" },
+          "created_at": { "type": "string", "format": "date" },
+          "description": { "type": "string" },
+          "investor_type": { "type": "string" },
+          "investment_focus": { "type": "string" }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "email": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "founder_id": { "type": "integer", "nullable": true },
+          "investor_id": { "type": "integer", "nullable": true }
+        }
+      },
+      "Partner": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "legal_status": { "type": "string" },
+          "address": { "type": "string" },
+          "email": { "type": "string" },
+          "phone": { "type": "string" },
+          "created_at": { "type": "string", "format": "date" },
+          "description": { "type": "string" },
+          "partnership_type": { "type": "string" }
+        }
+      },
+      "News": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "news_date": { "type": "string", "format": "date" },
+          "location": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "type": "string" },
+          "startup_id": { "type": "integer" },
+          "description": { "type": "string" }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "dates": { "type": "string" },
+          "location": { "type": "string" },
+          "description": { "type": "string" },
+          "event_type": { "type": "string" },
+          "target_audience": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+fun main nothing -> int
+~ show "argc: "
+~ show argc
+~ show "\nargv: "
+~ show argv
+~ push 0
+nofun
+
+~ main()

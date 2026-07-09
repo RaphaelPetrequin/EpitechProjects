@@ -1,0 +1,6 @@
+---
+author: Fornes Leo
+date: 2024-01-01
+---
+
+This document is a simple example of the syntax.

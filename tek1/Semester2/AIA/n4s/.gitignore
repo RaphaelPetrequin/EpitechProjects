@@ -1,0 +1,7 @@
+ai
+n4s
+n4s_buffer
+*.sh
+*.o
+*output.txt
+coding-style-reports.log

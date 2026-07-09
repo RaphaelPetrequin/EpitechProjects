@@ -1,0 +1,11 @@
+>.< Function that print the alphabet from A to Z
+fun myPrintAlpha nothing -> int
+~ char letter = 'A'
+~ loop if letter <= 'Z'
+  ~ show letter
+  ~ letter++
+~ noloop
+~ push 0
+nofun
+
+~ myPrintAlpha()

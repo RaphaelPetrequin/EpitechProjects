@@ -1,0 +1,17 @@
+[[camera]]
+size = [1920, 1080]
+fov = 90
+position = [0, 1, 0]
+target = [0, 1, 1]
+ambient = Sky
+
+[[Obj]]
+material = Metal
+filename = scenes/obj/ignored/Pavillon.obj
+texture = scenes/obj/Textures/Pavillon.png
+position = [0, 0.5, 0.5]
+color = [160, 82, 45]
+scale = 0.005
+blurr = 1
+
+[[end]]

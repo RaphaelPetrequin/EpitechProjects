@@ -1,0 +1,19 @@
+meta {
+  name: Get Users Amount
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{BaseUrl}}/users/amount
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

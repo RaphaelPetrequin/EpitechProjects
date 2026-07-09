@@ -1,0 +1,16 @@
+[[camera]]
+size = [1000, 1000]
+fov = 90
+position = [1, 0, 1]
+target = [0, 0, -1]
+ambient = Sky
+
+[[Obj]]
+material = Lambertian
+filename = scenes/obj/Penguin.obj
+position = [0, -2, -3]
+color = [0, 12, 60]
+scale = 1
+blurr = 0
+
+[[end]]

@@ -1,0 +1,40 @@
+trigger:
+  branches:
+    include:
+      - dev
+  paths:
+    include:
+      - .docker/
+      - stack.yaml
+      - dependencies.yaml
+      - .apt-dependencies
+
+variables:
+  DOCKER_HUB_USERNAME: kaiwinta
+  DOCKER_HUB_IMAGE_NAME: glados
+  DOCKER_HUB_IMAGE_TAG: latest
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+- job: BuildAndPushDocker
+  steps:
+    - checkout: self
+
+    - task: Docker@2
+      displayName: Log in to Docker Hub
+      inputs:
+        command: login
+        containerRegistry: 'dockerhub-connection'
+
+    - task: Docker@2
+      displayName: Build and Push
+      inputs:
+        command: buildAndPush
+        containerRegistry: 'dockerhub-connection'
+        repository: '$(DOCKER_HUB_USERNAME)/$(DOCKER_HUB_IMAGE_NAME)'
+        dockerfile: '.docker/Dockerfile'
+        buildcontext: '.'
+        tags: |
+          $(DOCKER_HUB_IMAGE_TAG)

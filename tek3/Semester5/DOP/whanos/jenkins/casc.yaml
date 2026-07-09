@@ -1,0 +1,66 @@
+jenkins:
+  systemMessage: "🐳 Whanos Jenkins - Auto-deploy anything with a snap ⚙️"
+  numExecutors: 4
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "Admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://20.19.248.252:8080/"
+  scmGit:
+    globalConfigName: "${GIT_GLOBAL_NAME}"
+    globalConfigEmail: "${GIT_GLOBAL_EMAIL}"
+
+tool:
+  git:
+    installations:
+      - name: "Default"
+        home: "/usr/bin/git"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: github-creds
+              username: "${GIT_USERNAME}"
+              password: "${GIT_PERSONAL_ACCESS_TOKEN}"
+              description: "GitHub credentials from .env"
+
+jobs:
+  - script: >
+      folder('Whanos base images')
+  - script: >
+      folder('Projects')
+  - script: >
+      freeStyleJob('Whanos base images/Build all base images') {
+        description('Triggers all Whanos base image build jobs')
+        steps {
+          downstreamParameterized {
+            trigger('Whanos base images/whanos-c')
+            trigger('Whanos base images/whanos-java')
+            trigger('Whanos base images/whanos-javascript')
+            trigger('Whanos base images/whanos-python')
+            trigger('Whanos base images/whanos-befunge')
+          }
+        }
+      }
+  - script: >
+      freeStyleJob('link-project') {
+        description('Links a new repository to Whanos infrastructure')
+        parameters {
+          stringParam('GIT_REPO_URL', '', 'URL of the repository to link')
+          stringParam('PROJECT_NAME', '', 'Project name to create')
+        }
+        steps {
+          shell('bash /var/jenkins_home/casc_configs/scripts/link-project.sh "$GIT_REPO_URL" "$PROJECT_NAME"')
+        }
+      }

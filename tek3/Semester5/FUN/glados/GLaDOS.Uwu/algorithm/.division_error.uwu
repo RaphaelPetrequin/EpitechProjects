@@ -1,0 +1,14 @@
+>.< Basic division_error function
+fun division_error int a, int b -> int
+~ int res = a / 0
+~ push res
+nofun
+
+>.< Main program to use the division_error function
+fun main -> int
+~ int x = 5
+~ int y = 10
+~ int result = division_error x, y
+~ show result
+~ push 0
+nofun

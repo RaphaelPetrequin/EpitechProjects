@@ -1,0 +1,16 @@
+>.< Basic substraction function
+fun substraction int a, int b -> int
+~ int res = a - b
+~ push res
+nofun
+
+>.< Main program to use the substraction function
+fun main nothing -> int
+~ int x = 5
+~ int y = 10
+~ int result = substraction (x, y)
+~ show result
+~ push 0
+nofun
+
+~ main()

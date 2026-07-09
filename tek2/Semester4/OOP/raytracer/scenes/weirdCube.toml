@@ -1,0 +1,14 @@
+[[camera]]
+size = [500, 500]
+fov = 90
+position = [0, 0, 0]
+target = [0, 0, -1]
+ambient = Sky
+
+[[Obj]]
+material = Lambertian
+filename = scenes/obj/WeirdCube.obj
+position = [0.0, 0.0, -3.0]
+color = [125, 125, 0]
+
+[[end]]

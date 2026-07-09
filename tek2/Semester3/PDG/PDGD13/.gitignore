@@ -1,0 +1,5 @@
+*.txt
+.vscode
+a.out
+code_d13.cpp
+test*

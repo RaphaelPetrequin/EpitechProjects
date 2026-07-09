@@ -1,0 +1,54 @@
+{
+  "name": "uwu-linter",
+  "displayName": "uwu-linter",
+  "description": "",
+  "publisher": "kaiwinta",
+  "icon": "images/icon.jpg",
+  "galleryBanner": {
+    "color": "#FF66B3",
+    "theme": "light"
+  },
+  "version": "2.0.0",
+  "engines": {
+    "vscode": "^1.90.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "uwu-linter.decorate",
+        "title": "Uwu Linter: Decorate Text"
+      }
+    ],
+    "languages": [
+    {
+      "id": "uwu",
+      "aliases": ["UWU", "uwu"],
+      "extensions": [".uwu"],
+      "configuration": "./language-configuration.json"
+    }
+  ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.2",
+    "@types/vscode": "^1.90.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.3"
+  }
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Result Client
+After=network.target postgresql.service
+
+[Service]
+WorkingDirectory=/opt/result
+ExecStart=/usr/bin/node /opt/result/result/server.js
+EnvironmentFile=/etc/result.env
+Restart=always
+User=resultuser
+Group=resultuser
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

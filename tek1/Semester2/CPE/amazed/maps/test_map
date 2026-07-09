@@ -1,0 +1,21 @@
+3
+begin 1 0
+##start
+terminal 13 0 #bedroom
+##end
+2 5 4
+3 9 0
+5 17 21
+1 45 78
+4 2 5
+0 1 1
+terminal-2
+terminal-0
+terminal-1
+2-3
+2-4
+0-5
+3-1
+begin-3
+P1-2
+P1-3 P2-2

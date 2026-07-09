@@ -1,0 +1,14 @@
+fun main nothing -> int
+~ int i = 0
+~ loop if i < argc
+~   show "arg["
+~   show i
+~   show "]: "
+~   show argv[i]
+~   show "\n"
+~   i = i + 1
+~ noloop
+~ push 0
+nofun
+
+~ main()

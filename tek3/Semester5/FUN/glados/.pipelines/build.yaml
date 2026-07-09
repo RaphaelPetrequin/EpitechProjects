@@ -1,0 +1,79 @@
+name: Build Workflow
+
+trigger:
+  branches:
+    include:
+      - dev
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+- job: CheckProjectCompilation
+  displayName: 'Check Project Compilation'
+  container:
+    image: 'kaiwinta/glados:latest'
+    options: '--user root'
+  steps:
+    - checkout: self
+      displayName: 'Checkout Code'
+
+    - task: Cache@2
+      displayName: Cache Stack
+      inputs:
+        key: 'stack | "$(Agent.OS)" | $(Build.SourcesDirectory)/stack.yaml'
+        path: $(Build.SourcesDirectory)/.stack
+        restoreKeys: |
+          stack | "$(Agent.OS)"
+
+    - script: |
+        make ci
+      displayName: 'Launch make and units tests'
+      workingDirectory: $(Build.SourcesDirectory)
+      timeoutInMinutes: 30
+    
+    - script: |
+        git clone https://$(GIT_AUTH_TOKEN)@dev.azure.com/titouanpradoura/GLaDOS.Uwu/_git/GLaDOS.Uwu
+      displayName: 'Clone GLaDOS.Uwu repository'
+      env:
+        GIT_AUTH_TOKEN: $(GIT_AUTH_TOKEN)
+
+    - script: |
+        make copy_bins
+      displayName: 'Build glados executable'
+      workingDirectory: $(Build.SourcesDirectory)
+      timeoutInMinutes: 10
+    
+    - script: |
+        cp glados-exe $(Build.SourcesDirectory)/GLaDOS.Uwu/glados
+      displayName: 'Copy glados executable to GLaDOS.Uwu repository'
+    
+    - script: |
+        cd $(Build.SourcesDirectory)/GLaDOS.Uwu
+        ./test_all.sh
+      displayName: 'Run GLaDOS.Uwu tests'
+
+- job: MergeDevToMaster
+  displayName: 'Merge Dev to Master'
+  dependsOn: CheckProjectCompilation
+  condition: succeeded('CheckProjectCompilation')
+
+  steps:
+    - checkout: self
+      fetchDepth: 0
+      persistCredentials: true
+
+    - script: |
+        git config --global user.email "AzureAutoMerge@epitech.eu"
+        git config --global user.name "Azure Auto Merge"
+        git remote set-url origin https://$(GIT_AUTH_TOKEN)@dev.azure.com/titouanpradoura/_git/GLaDOS
+        git fetch origin --prune
+        git checkout -B master origin/master
+        git checkout -B dev origin/dev
+        git checkout master
+        git merge dev --no-edit
+        git push origin master
+      displayName: 'Merge dev into master and push'
+      env:
+        GIT_AUTH_TOKEN: $(GIT_AUTH_TOKEN)
+      timeoutInMinutes: 5

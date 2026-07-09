@@ -1,0 +1,62 @@
+- name: Install JDK and Maven
+  apt:
+    name:
+      - openjdk-17-jdk
+      - maven
+    state: present
+
+- name: Create worker user
+  user:
+    name: workeruser
+    shell: /bin/bash
+    create_home: yes
+
+- name: Ensure /opt/worker directory exists
+  file:
+    path: /opt/worker
+    state: directory
+    owner: workeruser
+    group: workeruser
+    mode: '0755'
+
+- name: Upload worker service code
+  unarchive:
+    src: worker.tar
+    dest: /opt/worker
+    remote_src: no
+    owner: workeruser
+    group: workeruser
+
+- name: Build worker using Maven
+  shell: mvn clean package
+  args:
+    chdir: /opt/worker/worker
+    creates: /opt/worker/worker/target
+  become: yes
+
+- name: Upload environment file
+  copy:
+    dest: /etc/worker.env
+    content: |
+      REDIS_HOST={{ hostvars['redis_vm']['ansible_host'] }}
+      POSTGRES_HOST={{ hostvars['postgres_vm']['ansible_host'] }}
+      POSTGRES_USER=workeruser
+      POSTGRES_PORT=5432
+      POSTGRES_PASSWORD={{ postgres_user_password }}
+      POSTGRES_DB=paul
+    mode: "0600"
+    owner: workeruser
+    group: workeruser
+
+- name: Copy systemd worker service
+  copy:
+    src: worker.service
+    dest: /etc/systemd/system/worker.service
+    mode: '0644'
+
+- name: Enable and start worker service
+  systemd:
+    name: worker
+    enabled: yes
+    state: restarted
+    daemon_reload: yes

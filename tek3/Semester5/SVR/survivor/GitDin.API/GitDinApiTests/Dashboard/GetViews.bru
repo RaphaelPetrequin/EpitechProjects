@@ -1,0 +1,27 @@
+meta {
+  name: GetViews
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{BaseUrl}}/dashboard/views/3
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  : 
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

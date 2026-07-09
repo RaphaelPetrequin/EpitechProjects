@@ -1,0 +1,302 @@
+>.< UwU Standard Library - String Module
+
+>.< Returns the length of a string
+fun strlen string str -> int
+~ push len(str)
+nofun
+
+>.< Checks if a character is a whitespace
+fun is_whitespace char c -> bool
+~ push c == ' ' || c == '\t' || c == '\n' || c == '\r'
+nofun
+
+>.< Checks if a character is a digit (0-9)
+fun is_digit char c -> bool
+~ push c >= '0' && c <= '9'
+nofun
+
+>.< Checks if a character is a lowercase letter
+fun is_lower char c -> bool
+~ push c >= 'a' && c <= 'z'
+nofun
+
+>.< Checks if a character is an uppercase letter
+fun is_upper char c -> bool
+~ push c >= 'A' && c <= 'Z'
+nofun
+
+>.< Checks if a character is a letter (a-z or A-Z)
+fun is_alpha char c -> bool
+~ push (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+nofun
+
+>.< Checks if a character is alphanumeric
+fun is_alnum char c -> bool
+~ push is_alpha(c) || is_digit(c)
+nofun
+
+>.< Converts a lowercase letter to uppercase
+fun to_upper char c -> char
+~ if c >= 'a' && c <= 'z'
+~   push c - 'a' + 'A'
+~ else
+~   push c
+~ noif
+nofun
+
+>.< Converts an uppercase letter to lowercase
+fun to_lower char c -> char
+~ if c >= 'A' && c <= 'Z'
+~   push c - 'A' + 'a'
+~ else
+~   push c
+~ noif
+nofun
+
+>.< Converts a digit character to integer
+fun char_to_int char c -> int
+~ if c >= '0' && c <= '9'
+~   push c - '0'
+~ else
+~   push 0 - 1
+~ noif
+nofun
+
+>.< Converts a single digit integer to character
+fun int_to_char int n -> char
+~ if n >= 0 && n <= 9
+~   push '0' + n
+~ else
+~   push '0'
+~ noif
+nofun
+
+>.< Checks if a string is empty
+fun is_empty string str -> bool
+~ push len(str) == 0
+nofun
+
+>.< Gets the character at a specific index
+fun char_at string str, int idx -> char
+~ push str[idx]
+nofun
+
+>.< Compares two strings for equality
+fun str_equals string a, string b -> bool
+~ int len_a = len(a)
+~ int len_b = len(b)
+~ if len_a != len_b
+~   push false
+~ else
+~   int i = 0
+~   bool equal = true
+~   loop if i < len_a
+~     if a[i] != b[i]
+~       equal = false
+~       i = len_a
+~     noif
+~     i += 1
+~   noloop
+~   push equal
+~ noif
+nofun
+
+>.< Returns a substring from start index with given length
+fun substr string str, int start, int length -> string
+~ string result = ""
+~ int str_len = len(str)
+~ int end = start + length
+~ if end > str_len
+~   end = str_len
+~ noif
+~ int i = start
+~ loop if i < end
+~   result = result + str[i]
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Finds the first occurrence of a character in a string, returns -1 if not found
+fun index_of string str, char c -> int
+~ int i = 0
+~ int length = len(str)
+~ int result = 0 - 1
+~ loop if i < length
+~   if str[i] == c
+~     result = i
+~     i = length
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Finds the last occurrence of a character in a string, returns -1 if not found
+fun last_index_of string str, char c -> int
+~ int length = len(str)
+~ int i = length - 1
+~ int result = 0 - 1
+~ loop if i >= 0
+~   if str[i] == c
+~     result = i
+~     i = 0 - 1
+~   noif
+~   i -= 1
+~ noloop
+~ push result
+nofun
+
+>.< Checks if a string starts with a given prefix
+fun starts_with string str, string prefix -> bool
+~ int str_len = len(str)
+~ int prefix_len = len(prefix)
+~ if prefix_len > str_len
+~   push false
+~ else
+~   int i = 0
+~   bool matches = true
+~   loop if i < prefix_len
+~     if str[i] != prefix[i]
+~       matches = false
+~       i = prefix_len
+~     noif
+~     i += 1
+~   noloop
+~   push matches
+~ noif
+nofun
+
+>.< Checks if a string ends with a given suffix
+fun ends_with string str, string suffix -> bool
+~ int str_len = len(str)
+~ int suffix_len = len(suffix)
+~ if suffix_len > str_len
+~   push false
+~ else
+~   int offset = str_len - suffix_len
+~   int i = 0
+~   bool matches = true
+~   loop if i < suffix_len
+~     if str[offset + i] != suffix[i]
+~       matches = false
+~       i = suffix_len
+~     noif
+~     i += 1
+~   noloop
+~   push matches
+~ noif
+nofun
+
+>.< Checks if a string contains a character
+fun contains_char string str, char c -> bool
+~ push index_of(str, c) >= 0
+nofun
+
+>.< Reverses a string
+fun reverse_str string str -> string
+~ string result = ""
+~ int i = len(str) - 1
+~ loop if i >= 0
+~   result = result + str[i]
+~   i -= 1
+~ noloop
+~ push result
+nofun
+
+>.< Trims leading whitespace from a string
+fun ltrim string str -> string
+~ int i = 0
+~ int length = len(str)
+~ loop if i < length && is_whitespace(str[i])
+~   i += 1
+~ noloop
+~ push substr(str, i, length - i)
+nofun
+
+>.< Trims trailing whitespace from a string
+fun rtrim string str -> string
+~ int length = len(str)
+~ int i = length - 1
+~ loop if i >= 0 && is_whitespace(str[i])
+~   i -= 1
+~ noloop
+~ push substr(str, 0, i + 1)
+nofun
+
+>.< Trims whitespace from both ends of a string
+fun trim string str -> string
+~ push rtrim(ltrim(str))
+nofun
+
+>.< Repeats a string n times
+fun repeat_str string str, int n -> string
+~ string result = ""
+~ loop i from 1 to n
+~   result = result + str
+~ noloop
+~ push result
+nofun
+
+>.< Counts occurrences of a character in a string
+fun count_char string str, char c -> int
+~ int count = 0
+~ int i = 0
+~ int length = len(str)
+~ loop if i < length
+~   if str[i] == c
+~     count += 1
+~   noif
+~   i += 1
+~ noloop
+~ push count
+nofun
+
+>.< Parses an integer from a string
+fun parse_int string str -> int
+~ int result = 0
+~ int i = 0
+~ int length = len(str)
+~ int negative = 0
+~ if length > 0 && str[0] == '-'
+~   negative = 1
+~   i = 1
+~ noif
+~ loop if i < length
+~   char c = str[i]
+~   if c >= '0' && c <= '9'
+~     int digit = c - '0'
+~     result = result * 10 + digit
+~   noif
+~   i += 1
+~ noloop
+~ if negative == 1
+~   push 0 - result
+~ else
+~   push result
+~ noif
+nofun
+
+>.< Converts an integer to a string
+fun int_to_str int n -> string
+~ if n == 0
+~   push "0"
+~ else
+~   string result = ""
+~   int negative = 0
+~   int num = n
+~   if num < 0
+~     negative = 1
+~     num = 0 - num
+~   noif
+~   loop if num > 0
+~     int digit = num % 10
+~     result = int_to_char(digit) + result
+~     num = num / 10
+~   noloop
+~   if negative == 1
+~     result = "-" + result
+~   noif
+~   push result
+~ noif
+nofun

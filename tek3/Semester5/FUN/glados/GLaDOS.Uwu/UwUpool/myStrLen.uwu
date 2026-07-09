@@ -1,0 +1,10 @@
+>.< Function that returns the length of a string
+fun myStrLen string s -> int
+~ int len = 0
+~ loop each letter in s
+  ~ len += 1
+~ noloop
+~ push len
+nofun
+
+~ myStrLen("Hello")

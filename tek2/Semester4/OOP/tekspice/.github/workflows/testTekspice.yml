@@ -1,0 +1,64 @@
+name: testTekspice
+
+on:
+  push:
+    branches:
+      - 'main'
+
+jobs:
+
+  testCompilation:
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Launch make
+        run: make
+        timeout-minutes: 2
+
+      - name: Launch make fclean
+        run: make fclean
+
+      - name: Launch make re
+        run: make re
+        timeout-minutes: 2
+
+      - name: Launch make clean
+        run: make clean
+
+      - name: Verify executable
+        run: |
+          if [ ! -x "nanotekspice" ]; then
+            echo "Error: nanotekspice is either not found or not executable"
+            exit 1
+          fi
+
+  testTekspice:
+    needs: testCompilation
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Launch make
+        run: make
+        timeout-minutes: 2
+
+      - name: Verify executable
+        run: |
+          if [ ! -x "nanotekspice" ]; then
+            echo "Error: nanotekspice is either not found or not executable"
+            exit 1
+          fi
+
+      - name: Run testTekspice
+        run: |
+          if [ ! -f "tests/testTekspice.sh" ]; then
+            echo "Error: testTekspice.sh not found in tests"
+            exit 1
+          else
+            ./tests/testTekspice.sh
+          fi

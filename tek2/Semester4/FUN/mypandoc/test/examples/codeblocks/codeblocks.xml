@@ -1,0 +1,18 @@
+<document>
+    <header>
+        <title>Syntaxe</title>
+        <author>Fornes Leo</author>
+        <date>2024-01-01</date>
+    </header>
+    <body>
+        <codeblock>
+            <section>
+                <title>header 1</title>
+                <content>
+                    <paragraph>This is a basic paragraph with text.</paragraph>
+                    <paragraph>This is a paragraph with <bold>bold</bold>, <italic>italic</italic> and <code>code</code> text.</paragraph>
+                </content>
+            </section>
+        </codeblock>
+    </body>
+</document>

@@ -1,0 +1,27 @@
+meta {
+  name: Add one View
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{BaseUrl}}/dashboard/views/add
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  : 
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

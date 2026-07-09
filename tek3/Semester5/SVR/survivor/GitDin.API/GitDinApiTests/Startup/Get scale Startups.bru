@@ -1,0 +1,19 @@
+meta {
+  name: Get scale Startups
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{BaseUrl}}/startups/scale
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

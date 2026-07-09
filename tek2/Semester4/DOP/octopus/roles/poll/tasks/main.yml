@@ -1,0 +1,68 @@
+- name: Create app user
+  user:
+    name: polluser
+    shell: /bin/bash
+    create_home: yes
+
+- name: Ensure /opt/poll directory exists
+  file:
+    path: /opt/poll
+    state: directory
+    owner: polluser
+    group: polluser
+    mode: '0755'
+
+- name: Upload poll service code
+  unarchive:
+    src: poll.tar
+    dest: /opt/poll
+    remote_src: no
+    owner: polluser
+    group: polluser
+    creates: /opt/poll/poll
+
+- name: Install python support
+  apt:
+    name:
+      - python3
+      - python3-pip
+      - python3-venv
+    state: present
+
+- name: Create virtual environment
+  command: python3 -m venv /opt/poll/venv
+  args:
+    creates: /opt/poll/venv
+
+- name: Install dependencies only if not yet installed
+  shell: |
+    source /opt/poll/venv/bin/activate && pip install -r /opt/poll/poll/requirements.txt
+  args:
+    creates: /opt/poll/venv/lib/python3*/site-packages/flask
+
+- name: Upload environment file
+  copy:
+    dest: /etc/poll.env
+    content: |
+      REDIS_HOST=10.0.0.6
+      DB_HOST=postgresql-1
+      DB_PORT=5432
+      DB_NAME=polldb
+      DB_USER=paul
+      DB_PASSWORD={{ postgres_user_password }}
+    mode: "0600"
+    owner: polluser
+    group: polluser
+
+- name: Copy systemd service
+  copy:
+    src: poll.service
+    dest: /etc/systemd/system/poll.service
+    mode: '0644'
+
+- name: Enable and start poll service
+  systemd:
+    name: poll
+    enabled: yes
+    state: restarted
+    daemon_reload: yes

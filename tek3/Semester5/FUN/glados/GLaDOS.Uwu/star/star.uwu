@@ -1,0 +1,80 @@
+fun star int size -> nothing
+~ if size == 0
+~   stop
+~ noif
+~ loop i from 1 to size
+~   loop j from 1 to 3 * size - i
+~     show ' '
+~   noloop
+~   show '*'
+~   if i > 1
+~     loop j from 1 to 2 * i - 3
+~       show ' '
+~     noloop
+~     show '*'
+~   noif
+~   show '\n'
+~ noloop
+~ loop i from 1 to 2 * size + 1
+~   show '*'
+~ noloop
+~ loop i from 1 to 2 * size - 3
+~   show ' '
+~ noloop
+~ loop i from 1 to 2 * size + 1
+~   show '*'
+~ noloop
+~ show '\n'
+~ loop i from 1 to size
+~   loop j from 1 to i
+~     show ' '
+~   noloop
+~   show '*'
+~   loop j from 1 to 6 * size - 2 * i - 3
+~     show ' '
+~   noloop
+~   show '*'
+~   show '\n'
+~ noloop
+~ loop step from 1 to size - 1
+~   int i = size - step
+~   loop j from 1 to i
+~     show ' '
+~   noloop
+~   show '*'
+~   loop j from 1 to 6 * size - 2 * i - 3
+~     show ' '
+~   noloop
+~   show '*'
+~   show '\n'
+~ noloop
+~ loop i from 1 to 2 * size + 1
+~   show '*'
+~ noloop
+~ loop i from 1 to 2 * size - 3
+~   show ' '
+~ noloop
+~ loop i from 1 to 2 * size + 1
+~   show '*'
+~ noloop
+~ show '\n'
+~ loop step from 0 to size - 1
+~   int i = size - step
+~   loop j from 1 to 3 * size - i
+~     show ' '
+~   noloop
+~   show '*'
+~   if i > 1
+~     loop j from 1 to 2 * i - 3
+~       show ' '
+~     noloop
+~     show '*'
+~   noif
+~   show '\n'
+~ noloop
+nofun
+
+fun main nothing -> int
+~ star(10)
+~ push 0
+nofun

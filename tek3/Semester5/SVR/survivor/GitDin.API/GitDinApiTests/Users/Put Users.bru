@@ -1,0 +1,27 @@
+meta {
+  name: Put Users
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{BaseUrl}}/users/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+      {
+        "name": "Admin Jeb",
+        "email": "admin@jeb.com",
+        "role": "admin"
+      }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

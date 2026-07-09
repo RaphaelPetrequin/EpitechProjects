@@ -1,0 +1,150 @@
+>.< UwU Standard Library - Math Module
+
+>.< Returns the absolute value of an integer
+fun abs int n -> int
+~ if n < 0
+~   push 0 - n
+~ else
+~   push n
+~ noif
+nofun
+
+>.< Returns the minimum of two integers
+fun min int a, int b -> int
+~ if a < b
+~   push a
+~ else
+~   push b
+~ noif
+nofun
+
+>.< Returns the maximum of two integers
+fun max int a, int b -> int
+~ if a > b
+~   push a
+~ else
+~   push b
+~ noif
+nofun
+
+>.< Returns the minimum of three integers
+fun min3 int a, int b, int c -> int
+~ int result = a
+~ if b < result
+~   result = b
+~ noif
+~ if c < result
+~   result = c
+~ noif
+~ push result
+nofun
+
+>.< Returns the maximum of three integers
+fun max3 int a, int b, int c -> int
+~ int result = a
+~ if b > result
+~   result = b
+~ noif
+~ if c > result
+~   result = c
+~ noif
+~ push result
+nofun
+
+>.< Returns the power of a number (base^exp)
+fun pow int base, int exp -> int
+~ if exp == 0
+~   push 1
+~ else
+~   int result = 1
+~   loop i from 1 to exp
+~     result = result * base
+~   noloop
+~   push result
+~ noif
+nofun
+
+>.< Returns the factorial of n (n!)
+fun factorial int n -> int
+~ if n <= 1
+~   push 1
+~ else
+~   int result = 1
+~   loop i from 2 to n
+~     result = result * i
+~   noloop
+~   push result
+~ noif
+nofun
+
+>.< Returns the greatest common divisor using Euclidean algorithm
+fun gcd int a, int b -> int
+~ int x = abs(a)
+~ int y = abs(b)
+~ loop if y != 0
+~   int temp = y
+~   y = x % y
+~   x = temp
+~ noloop
+~ push x
+nofun
+
+>.< Returns the least common multiple
+fun lcm int a, int b -> int
+~ if a == 0 || b == 0
+~   push 0
+~ else
+~   int g = gcd(a, b)
+~   int result = abs(a) / g * abs(b)
+~   push result
+~ noif
+nofun
+
+>.< Checks if a number is even
+fun is_even int n -> bool
+~ push n % 2 == 0
+nofun
+
+>.< Checks if a number is odd
+fun is_odd int n -> bool
+~ push n % 2 != 0
+nofun
+
+>.< Clamps a value between min and max
+fun clamp int value, int min_val, int max_val -> int
+~ if value < min_val
+~   push min_val
+~ elif value > max_val
+~   push max_val
+~ else
+~   push value
+~ noif
+nofun
+
+>.< Returns the sign of a number (-1, 0, or 1)
+fun sign int n -> int
+~ if n > 0
+~   push 1
+~ elif n < 0
+~   push 0 - 1
+~ else
+~   push 0
+~ noif
+nofun
+
+>.< Integer square root using Newton's method
+fun isqrt int n -> int
+~ if n < 0
+~   push 0
+~ elif n < 2
+~   push n
+~ else
+~   int x = n
+~   int y = (x + 1) / 2
+~   loop if y < x
+~     x = y
+~     y = (x + n / x) / 2
+~   noloop
+~   push x
+~ noif
+nofun

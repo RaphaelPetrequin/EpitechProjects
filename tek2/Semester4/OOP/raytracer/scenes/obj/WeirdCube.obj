@@ -1,0 +1,28 @@
+# Vertices (all within a small, centered range)
+v -0.6 -0.3 -0.2
+v  0.7 -0.4 -0.3
+v  0.6  0.5 -0.1
+v -0.5  0.6 -0.2
+v -0.7 -0.2  0.6
+v  0.5 -0.5  0.5
+v  0.4  0.4  0.7
+v -0.6  0.5  0.6
+
+# Faces (12 triangles forming a twisted "cube-like" solid)
+f 1 2 3
+f 1 3 4
+
+f 5 6 7
+f 5 7 8
+
+f 1 5 8
+f 1 8 4
+
+f 2 6 7
+f 2 7 3
+
+f 4 3 7
+f 4 7 8
+
+f 1 2 6
+f 1 6 5

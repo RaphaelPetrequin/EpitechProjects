@@ -1,0 +1,27 @@
+meta {
+  name: GetPdfRecap
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{BaseUrl}}/dashboard/recap
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  : 
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

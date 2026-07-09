@@ -1,0 +1,19 @@
+meta {
+  name: Get early Startups
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{BaseUrl}}/startups/early
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

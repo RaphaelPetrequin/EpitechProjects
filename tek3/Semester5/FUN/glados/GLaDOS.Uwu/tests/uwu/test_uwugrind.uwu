@@ -1,0 +1,233 @@
+>.< UwU UwUgrind Test Suite
+>.< This file tests the UwUgrind memory profiler functionality
+
+fun test_header string name -> nothing
+~ show "\n===== "
+~ show name
+~ show " =====\n"
+nofun
+
+>.< =====================
+>.< TEST 1: Basic UwUgrind Tracking
+>.< Tests allocation/free tracking
+>.< =====================
+fun test_basic_tracking nothing -> nothing
+~ test_header("Basic UwUgrind Tracking")
+~ show "Allocating 100 bytes...\n"
+~ pointew ptr = mawwoc(100)
+~ show "Pointer allocated\n"
+~ show "Writing value 42 at offset 0...\n"
+~ memwwite(ptr, 0, 42)
+~ show "Reading value back: "
+~ show memwead(ptr, 0)
+~ show "\n"
+~ show "Freeing memory...\n"
+~ fwee(ptr)
+~ show "Memory freed\n"
+~ show "UwUgrind should show:\n"
+~ show "  - 1 alloc, 1 free\n"
+~ show "  - 100 bytes total allocated\n"
+~ show "  - No leaks\n"
+nofun
+
+>.< =====================
+>.< TEST 2: Multiple Allocations Tracking
+>.< Tests tracking of multiple allocations
+>.< =====================
+fun test_multiple_allocs nothing -> nothing
+~ test_header("Multiple Allocations Tracking")
+~ show "Allocating 3 blocks of different sizes...\n"
+~ pointew p1 = mawwoc(50)
+~ pointew p2 = mawwoc(100)
+~ pointew p3 = mawwoc(150)
+~ show "Total allocated: 300 bytes\n"
+~ memwwite(p1, 0, 1)
+~ memwwite(p2, 0, 2)
+~ memwwite(p3, 0, 3)
+~ show "Freeing all in order...\n"
+~ fwee(p1)
+~ fwee(p2)
+~ fwee(p3)
+~ show "UwUgrind should show:\n"
+~ show "  - 3 allocs, 3 frees\n"
+~ show "  - 300 bytes total allocated\n"
+~ show "  - Peak memory: 300 bytes\n"
+nofun
+
+>.< =====================
+>.< TEST 3: Peak Memory Tracking
+>.< Tests peak memory usage calculation
+>.< =====================
+fun test_peak_memory nothing -> nothing
+~ test_header("Peak Memory Tracking")
+~ show "Allocating p1: 100 bytes\n"
+~ pointew p1 = mawwoc(100)
+~ show "Allocating p2: 200 bytes (peak = 300)\n"
+~ pointew p2 = mawwoc(200)
+~ show "Freeing p1 (current = 200)\n"
+~ fwee(p1)
+~ show "Allocating p3: 50 bytes (current = 250, peak still 300)\n"
+~ pointew p3 = mawwoc(50)
+~ show "Freeing remaining...\n"
+~ fwee(p2)
+~ fwee(p3)
+~ show "UwUgrind should show:\n"
+~ show "  - Peak memory: 300 bytes\n"
+~ show "  - Total allocated: 350 bytes\n"
+nofun
+
+>.< =====================
+>.< TEST 4: Read/Write Tracking
+>.< Tests memory access tracking
+>.< =====================
+fun test_read_write_tracking nothing -> nothing
+~ test_header("Read/Write Tracking")
+~ pointew arr = mawwoc(10)
+~ show "Writing 10 values...\n"
+~ int i = 0
+~ loop if i < 10
+~   memwwite(arr, i, i * 10)
+~   i += 1
+~ noloop
+~ show "Reading 10 values...\n"
+~ int sum = 0
+~ i = 0
+~ loop if i < 10
+~   sum += memwead(arr, i)
+~   i += 1
+~ noloop
+~ show "Sum of values: "
+~ show sum
+~ show "\n"
+~ fwee(arr)
+~ show "UwUgrind should track:\n"
+~ show "  - 10 write operations\n"
+~ show "  - 10 read operations\n"
+nofun
+
+>.< =====================
+>.< TEST 5: Leak Detection
+>.< Tests that UwUgrind detects leaks
+>.< =====================
+fun test_leak_detection nothing -> nothing
+~ test_header("Leak Detection Test")
+~ show "Allocating memory that will NOT be freed...\n"
+~ pointew leaked = mawwoc(256)
+~ memwwite(leaked, 0, 99)
+~ show "Value stored: "
+~ show memwead(leaked, 0)
+~ show "\n"
+~ show "NOT freeing - this is a leak!\n"
+~ show "UwUgrind should detect:\n"
+~ show "  - 1 leaked block\n"
+~ show "  - 256 bytes definitely lost\n"
+nofun
+
+>.< =====================
+>.< TEST 6: Complex Workflow
+>.< Tests a realistic memory usage pattern
+>.< =====================
+fun test_complex_workflow nothing -> nothing
+~ test_header("Complex Workflow Test")
+>.< Simulate array operations
+~ show "Creating working array of 20 elements...\n"
+~ pointew work = mawwoc(20)
+
+>.< Initialize
+~ int i = 0
+~ loop if i < 20
+~   memwwite(work, i, i + 1)
+~   i += 1
+~ noloop
+
+>.< Create temporary buffer
+~ show "Creating temp buffer of 10 elements...\n"
+~ pointew temp = mawwoc(10)
+
+>.< Copy some data
+~ i = 0
+~ loop if i < 10
+~   memwwite(temp, i, memwead(work, i))
+~   i += 1
+~ noloop
+
+>.< Process and free temp
+~ int sum = 0
+~ i = 0
+~ loop if i < 10
+~   sum += memwead(temp, i)
+~   i += 1
+~ noloop
+~ show "Sum of first 10: "
+~ show sum
+~ show "\n"
+~ fwee(temp)
+~ show "Temp buffer freed\n"
+
+>.< Continue with work array
+~ show "Processing remaining data...\n"
+~ sum = 0
+~ i = 10
+~ loop if i < 20
+~   sum += memwead(work, i)
+~   i += 1
+~ noloop
+~ show "Sum of last 10: "
+~ show sum
+~ show "\n"
+~ fwee(work)
+~ show "Work array freed\n"
+~ show "UwUgrind should show clean execution!\n"
+nofun
+
+>.< =====================
+>.< TEST 7: Report Formats
+>.< Tests different UwUgrind report formats
+>.< =====================
+fun test_report_formats nothing -> nothing
+~ test_header("Report Format Test")
+~ show "This test shows what UwUgrind reports look like.\n"
+~ show "\n"
+~ show "Standard Report Format:\n"
+~ show "==UwUgrind== Memory Check Report\n"
+~ show "==UwUgrind==\n"
+~ show "==UwUgrind== HEAP SUMMARY:\n"
+~ show "==UwUgrind==     total heap usage: N allocs, N frees, N bytes\n"
+~ show "==UwUgrind==     peak memory usage: N bytes\n"
+~ show "==UwUgrind==\n"
+~ show "==UwUgrind== LEAK SUMMARY:\n"
+~ show "==UwUgrind==     definitely lost: N blocks, N bytes\n"
+~ show "\n"
+~ pointew ptr = mawwoc(100)
+~ memwwite(ptr, 0, 42)
+~ fwee(ptr)
+~ show "Clean execution completed.\n"
+nofun
+
+>.< =====================
+>.< MAIN: Run All UwUgrind Tests
+>.< =====================
+fun main nothing -> int
+~ show "========================================\n"
+~ show "    UwU UwUgrind Test Suite            \n"
+~ show "========================================\n"
+~ show "Run with: ./glados --uwugrind <file>\n"
+~ show "\n"
+
+>.< Run all tests
+~ test_basic_tracking()
+~ test_multiple_allocs()
+~ test_peak_memory()
+~ test_read_write_tracking()
+>.< ~ test_leak_detection()  >.< Uncomment to test leak detection
+~ test_complex_workflow()
+~ test_report_formats()
+
+~ show "\n========================================\n"
+~ show "    UwUgrind Tests Completed           \n"
+~ show "========================================\n"
+~ push 0
+nofun
+
+>.< Run main
+~ main()

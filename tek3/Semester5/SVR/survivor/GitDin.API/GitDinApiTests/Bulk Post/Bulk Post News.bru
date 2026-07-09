@@ -1,0 +1,27 @@
+meta {
+  name: Bulk Post News
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BaseUrl}}/news/bulk
+  body: json
+  auth: inherit
+}
+
+body:json {
+  [{
+    "news_date": "2025-05-15",
+    "location": "Paris",
+    "title": "GreenPulse raises €60M to revolutionize urban solar charging",
+    "category": "Funding",
+    "startup_id": 9,
+    "id": 1,
+    "description": "# GreenPulse Secures €60M to Power Urban Solar Revolution\n\n**PARIS, France** — GreenPulse, a trailblazer in urban renewable energy, has successfully closed a €60 million Series B funding round. The investment, co-led by ImpactVentures and GreenVision, is a significant endorsement of the startup's mission to reshape cityscapes with sustainable power.\n\n## Smart Solar Integration\nGreenPulse's flagship product is a network of smart, solar-powered charging stations seamlessly integrated into urban infrastructure. These aren't your typical charging points; they are embedded in streetlights, bus shelters, and public benches, making clean energy accessible to everyone.\n\n### Key Features:\n- **Decentralized Grid:** Each station generates and stores its own power.\n- **AI-Powered Management:** An intelligent system balances energy load across the network.\n- **Eco-Friendly Mobility:** The primary goal is to accelerate the adoption of electric vehicles and micro-mobility solutions.\n\n## A Vision for Greener Cities\n\"This investment empowers us to bring our vision to life on a massive scale,\" stated CEO Chloé Petit. \"We are not just building charging stations; we are creating a new energy paradigm for cities.\"\n\nThe funds will fuel an ambitious expansion plan, targeting 20 new European markets by 2028. A significant portion will also be dedicated to research and development, focusing on next-generation battery technology and enhanced solar efficiency.\n\nGreenPulse is committed to a future where urban environments are powered by clean, reliable, and intelligently managed energy sources. This latest funding round brings them one giant leap closer to that reality.\n"
+  }]
+}
+
+settings {
+  encodeUrl: true
+}

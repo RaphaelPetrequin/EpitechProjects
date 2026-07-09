@@ -1,0 +1,5 @@
+code_d08.cpp
+*.txt
+test*
+a.out
+.vscode

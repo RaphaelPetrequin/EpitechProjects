@@ -1,0 +1,30 @@
+trigger: none   # This pipeline does not trigger on branches directly
+
+resources:
+  pipelines:
+    - pipeline: WindowsBuild
+      source: "Build Windows"
+      trigger: true
+    - pipeline: UbuntuBuild
+      source: "Build Ubuntu"
+      trigger: true
+
+stages:
+- stage: MergeToMaster
+  displayName: "Merge dev into master"
+  condition: and(succeeded('WindowsBuild'), succeeded('UbuntuBuild'))
+  jobs:
+  - job: MergeJob
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+      - checkout: self
+        persistCredentials: true
+      - script: |
+          git config user.email "ci-bot@nothing.com"
+          git config user.name "CI Bot"
+          git fetch origin
+          git checkout master
+          git merge origin/dev --no-ff -m "Auto-merge dev into master [skip ci]"
+          git push origin master
+        displayName: "Merge dev into master"

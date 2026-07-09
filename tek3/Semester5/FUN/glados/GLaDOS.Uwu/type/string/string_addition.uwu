@@ -1,0 +1,7 @@
+fun concat_test string a, string b -> string
+~ push a + b
+nofun
+
+>.< Call concat_test "hello " "world"
+~ string result = concat_test("hello ", "world")
+~ show result

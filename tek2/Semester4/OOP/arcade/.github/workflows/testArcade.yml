@@ -1,0 +1,75 @@
+name: testArcade
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'workflows'
+
+jobs:
+
+  testCompilation:
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Launch make
+        run: make
+        timeout-minutes: 2
+
+      - name: Launch make fclean
+        run: make fclean
+
+      - name: Launch make core
+        run: make fclean
+
+      - name: Launch make graphicals
+        run: make fclean
+
+      - name: Launch make games
+        run: make fclean
+
+      - name: Launch make re
+        run: make re
+        timeout-minutes: 2
+
+      - name: Launch make clean
+        run: make clean
+
+      - name: Verify executable
+        run: |
+          if [ ! -x "arcade" ]; then
+            echo "Error: arcade is either not found or not executable"
+            exit 1
+          fi
+
+      - name: Verify libs
+        run: |
+          if [ ! -f "lib/arcade_flappy.so" ] || [ ! -f "lib/arcade_snake.so" ] || [ ! -f "lib/arcade_solarfox.so" ] || [ ! -f "lib/arcade_ncurses.so" ] || [ ! -f "lib/arcade_sdl2.so" ] || [ ! -f "lib/arcade_sfml.so" ]; then
+            echo "Error: Some libraries are missing."
+            exit 1
+          fi
+
+# create a bash for testing ?
+  testArcade:
+    needs: testCompilation
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Launch make
+        run: make
+        timeout-minutes: 2
+
+      - name: Run testArcade
+        run: |
+          if [ ! -f "tests/test.sh" ]; then
+            echo "Error: test.sh not found in tests"
+            exit 1
+          else
+            ./tests/test.sh
+          fi

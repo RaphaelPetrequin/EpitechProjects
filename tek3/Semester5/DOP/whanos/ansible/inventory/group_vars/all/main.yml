@@ -1,0 +1,63 @@
+---
+# all/main.yml - PUBLIC VARIABLES ONLY
+#
+#    IMPORTANT: Never put secrets here!
+#    Use vault.yml for sensitive data (passwords, tokens, etc.)
+#
+# This file is committed to git and should only contain:
+# - Non-sensitive configuration
+# - Default values for features
+# - Paths and directories
+# - Public credentials references
+
+# ========================================
+# Docker Configuration
+# ========================================
+docker_users:
+  - jenkins
+  - ubuntu
+
+# ========================================
+# Jenkins Configuration (non-sensitive)
+# ========================================
+jenkins_env_file: "/var/jenkins_home/.env"
+jenkins_compose_file: "/var/jenkins_home/docker-compose.yml"
+jenkins_executors: 4
+jenkins_port: 8080
+
+# ========================================
+# Deployment Paths
+# ========================================
+deploy_path: "/opt/whanos"
+project_root: "/home/raphael/Epitech/devops/whanos"
+
+# ========================================
+# Repository Information
+# ========================================
+# Note: Sensitive URLs and credentials are in vault.yml
+# Reference variables:
+# - vault_jenkins_repo (in vault.yml)
+# - vault_kubespray_repo (in vault.yml)
+jenkins_repo_type: "git"
+kubespray_repo_type: "git"
+
+# ========================================
+# System Configuration
+# ========================================
+ansible_user: "ubuntu"
+ansible_ssh_port: 22
+
+# ========================================
+# Supported Languages for Whanos
+# ========================================
+supported_languages:
+  - c
+  - java
+  - javascript
+  - python
+  - befunge
+
+# ========================================
+# Docker Images Paths
+# ========================================
+images_base_path: "{{ project_root }}/images"

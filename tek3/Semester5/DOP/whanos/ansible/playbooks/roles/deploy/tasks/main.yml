@@ -1,0 +1,27 @@
+---
+- name: Create deployment directories
+  file:
+    path: "{{ deploy_path }}/{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - scripts
+    - images
+
+- name: Copy scripts directory
+  copy:
+    src: "{{ project_root }}/scripts/"
+    dest: "{{ deploy_path }}/scripts/"
+    owner: root
+    group: root
+    mode: '0755'
+  changed_when: false
+
+- name: Copy images directory
+  copy:
+    src: "{{ project_root }}/images/"
+    dest: "{{ deploy_path }}/images/"
+    owner: root
+    group: root
+    mode: '0755'
+  changed_when: false

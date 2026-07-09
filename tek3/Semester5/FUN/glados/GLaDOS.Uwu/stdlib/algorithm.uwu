@@ -1,0 +1,291 @@
+>.< UwU Standard Library - Algorithm Module
+
+>.< Binary search in a sorted list, returns index or -1 if not found
+fun binary_search list int lst, int target -> int
+~ int left = 0
+~ int right = len(lst) - 1
+~ int result = 0 - 1
+~ loop if left <= right
+~   int mid = (left + right) / 2
+~   int mid_val = lst[mid]
+~   if mid_val == target
+~     result = mid
+~     left = right + 1
+~   elif mid_val < target
+~     left = mid + 1
+~   else
+~     right = mid - 1
+~   noif
+~ noloop
+~ push result
+nofun
+
+>.< Linear search in a list, returns index or -1 if not found
+fun linear_search list int lst, int target -> int
+~ int i = 0
+~ int length = len(lst)
+~ int result = 0 - 1
+~ loop if i < length
+~   if lst[i] == target
+~     result = i
+~     i = length
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Bubble sort for a list of integers (ascending)
+fun bubble_sort list int lst -> list int
+~ int n = len(lst)
+~ pointew arr = mawwoc(n)
+~ int i = 0
+~ loop if i < n
+~   memwwite(arr, i, lst[i])
+~   i += 1
+~ noloop
+~ i = 0
+~ loop if i < n - 1
+~   int j = 0
+~   loop if j < n - i - 1
+~     int a = memwead(arr, j)
+~     int b = memwead(arr, j + 1)
+~     if a > b
+~       memwwite(arr, j, b)
+~       memwwite(arr, j + 1, a)
+~     noif
+~     j += 1
+~   noloop
+~   i += 1
+~ noloop
+~ list int result = []
+~ i = 0
+~ loop if i < n
+~   result = result + [memwead(arr, i)]
+~   i += 1
+~ noloop
+~ fwee(arr)
+~ push result
+nofun
+
+>.< Selection sort for a list of integers (ascending)
+fun selection_sort list int lst -> list int
+~ int n = len(lst)
+~ pointew arr = mawwoc(n)
+~ int i = 0
+~ loop if i < n
+~   memwwite(arr, i, lst[i])
+~   i += 1
+~ noloop
+~ i = 0
+~ loop if i < n - 1
+~   int min_idx = i
+~   int j = i + 1
+~   loop if j < n
+~     if memwead(arr, j) < memwead(arr, min_idx)
+~       min_idx = j
+~     noif
+~     j += 1
+~   noloop
+~   if min_idx != i
+~     int temp = memwead(arr, i)
+~     memwwite(arr, i, memwead(arr, min_idx))
+~     memwwite(arr, min_idx, temp)
+~   noif
+~   i += 1
+~ noloop
+~ list int result = []
+~ i = 0
+~ loop if i < n
+~   result = result + [memwead(arr, i)]
+~   i += 1
+~ noloop
+~ fwee(arr)
+~ push result
+nofun
+
+>.< Insertion sort for a list of integers (ascending)
+fun insertion_sort list int lst -> list int
+~ int n = len(lst)
+~ pointew arr = mawwoc(n)
+~ int i = 0
+~ loop if i < n
+~   memwwite(arr, i, lst[i])
+~   i += 1
+~ noloop
+~ i = 1
+~ loop if i < n
+~   int key = memwead(arr, i)
+~   int j = i - 1
+~   loop if j >= 0 && memwead(arr, j) > key
+~     memwwite(arr, j + 1, memwead(arr, j))
+~     j -= 1
+~   noloop
+~   memwwite(arr, j + 1, key)
+~   i += 1
+~ noloop
+~ list int result = []
+~ i = 0
+~ loop if i < n
+~   result = result + [memwead(arr, i)]
+~   i += 1
+~ noloop
+~ fwee(arr)
+~ push result
+nofun
+
+>.< Checks if a list is sorted (ascending)
+fun is_sorted list int lst -> bool
+~ int length = len(lst)
+~ if length <= 1
+~   push true
+~ else
+~   int i = 0
+~   loop if i < length - 1
+~     if lst[i] > lst[i + 1]
+~       push false
+~     noif
+~     i += 1
+~   noloop
+~   push true
+~ noif
+nofun
+
+>.< Checks if a list is sorted in descending order
+fun is_sorted_desc list int lst -> bool
+~ int length = len(lst)
+~ if length <= 1
+~   push true
+~ else
+~   int i = 0
+~   loop if i < length - 1
+~     if lst[i] < lst[i + 1]
+~       push false
+~     noif
+~     i += 1
+~   noloop
+~   push true
+~ noif
+nofun
+
+>.< Returns the nth Fibonacci number
+fun fibonacci int n -> int
+~ if n <= 0
+~   push 0
+~ elif n == 1
+~   push 1
+~ else
+~   int a = 0
+~   int b = 1
+~   int i = 2
+~   loop if i <= n
+~     int temp = a + b
+~     a = b
+~     b = temp
+~     i += 1
+~   noloop
+~   push b
+~ noif
+nofun
+
+>.< Generates Fibonacci sequence up to n terms
+fun fibonacci_seq int n -> list int
+~ list int result = []
+~ if n <= 0
+~   push result
+~ else
+~   result = result + [0]
+~   if n >= 2
+~     result = result + [1]
+~     int a = 0
+~     int b = 1
+~     int i = 2
+~     loop if i < n
+~       int temp = a + b
+~       a = b
+~       b = temp
+~       result = result + [b]
+~       i += 1
+~     noloop
+~   noif
+~   push result
+~ noif
+nofun
+
+>.< Checks if a number is prime
+fun is_prime int n -> bool
+~ if n <= 1
+~   push false
+~ elif n <= 3
+~   push true
+~ elif n % 2 == 0 || n % 3 == 0
+~   push false
+~ else
+~   int i = 5
+~   loop if i * i <= n
+~     if n % i == 0 || n % (i + 2) == 0
+~       push false
+~     noif
+~     i += 6
+~   noloop
+~   push true
+~ noif
+nofun
+
+>.< Generates prime numbers up to n
+fun primes_up_to int n -> list int
+~ list int result = []
+~ int i = 2
+~ loop if i <= n
+~   if is_prime(i)
+~     result = result + [i]
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Counts the number of primes up to n
+fun count_primes int n -> int
+~ int count = 0
+~ int i = 2
+~ loop if i <= n
+~   if is_prime(i)
+~     count += 1
+~   noif
+~   i += 1
+~ noloop
+~ push count
+nofun
+
+>.< Returns all divisors of n
+fun divisors int n -> list int
+~ list int result = []
+~ int i = 1
+~ loop if i * i <= n
+~   if n % i == 0
+~     result = result + [i]
+~     if i != n / i
+~       result = result + [n / i]
+~     noif
+~   noif
+~   i += 1
+~ noloop
+~ push result
+nofun
+
+>.< Counts the number of divisors of n
+fun count_divisors int n -> int
+~ int count = 0
+~ int i = 1
+~ loop if i * i <= n
+~   if n % i == 0
+~     count += 1
+~     if i != n / i
+~       count += 1
+~     noif
+~   noif
+~   i += 1
+~ noloop
+~ push count
+nofun

@@ -1,0 +1,9 @@
+>.< Function that print all the digit ascending order
+fun myPrintDigits nothing -> int
+~ loop i from 0 to 10
+  ~ show i
+~ noloop
+~ push 0
+nofun
+
+~ myPrintDigits()
