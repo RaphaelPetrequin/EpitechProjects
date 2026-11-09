@@ -34,6 +34,6 @@ A new programming language: The Unusual Writting Unit (UWU).
 ---
 ---
 
-Licensed under the PolyForm Noncommercial License 1.0.0. See [License.md](./License.md) for more information.
+Licensed under the PolyForm Noncommercial License 1.0.0. See [LICENSE.md](./LICENSE.md) for more information.
 
 Required Notice: Copyright (c) 2026 Raphaël PÉTREQUIN
